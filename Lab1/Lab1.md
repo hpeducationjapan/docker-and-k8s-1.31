@@ -50,7 +50,7 @@ $ sudo apt-get install docker-ce docker-ce-cli containerd.io
 **6) Installの確認をします**
 
 ```
-$ sudo docker run hello-world
+$ sudo docker run --rm hello-world
 ```
 
 **7) studentユーザーをdockerグループへ追加します**
@@ -64,7 +64,14 @@ $ sudo usermod -aG docker $USER
 **9) studentユーザーでdockerコマンドを確認します**
 
 ```
-$ sudo docker run hello-world
+$ sudo docker run --rm hello-world
+```
+
+**10) 更にdockerコマンドを確認してみましょう**
+
+```
+$ docker run --rm docker/whalesay cowsay boo  
+$ docker run --rm chuanwen/cowsay
 ```
 
 
