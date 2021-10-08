@@ -64,7 +64,7 @@ $ sudo usermod -aG docker $USER
 **9) studentユーザーでdockerコマンドを確認します**
 
 ```
-$ sudo docker run --rm hello-world
+$ docker run --rm hello-world
 ```
 
 **10) 更にdockerコマンドを確認してみましょう**
