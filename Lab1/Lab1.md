@@ -47,21 +47,21 @@ $ sudo apt-get update
 $ sudo apt-get install docker-ce docker-ce-cli containerd.io
 ```
 
-**5) Installの確認をします**
+**6) Installの確認をします**
 
 ```
 $ sudo docker run hello-world
 ```
 
-**6) studentユーザーをdockerグループへ追加します**
+**7) studentユーザーをdockerグループへ追加します**
 
 ```
 $ sudo usermod -aG docker $USER
 ```
 
-**6) ログアウトして、ログインし直します**
+**8) ログアウトして、ログインし直します**
 
-**7) studentユーザーでdockerコマンドを確認します**
+**9) studentユーザーでdockerコマンドを確認します**
 
 ```
 $ sudo docker run hello-world
