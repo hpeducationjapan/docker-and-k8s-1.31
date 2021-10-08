@@ -5,14 +5,15 @@
 **目的:**
 
 Docker EngineのInstallを行います。  
-Installの詳細は以下を参照して下さい。
+studentユーザーでdockerコマンドが使用できるようにGroupに追加します。  
+Installの詳細は以下を参照して下さい。  
 
 https://docs.docker.com/engine/install/
 
 
 **Notices:**
 
-使用するUbuntuサーバーのログイン方法はインストラクターから提供します。
+使用するUbuntuサーバーのログイン方法はインストラクターから提供します。  
 
 
 
@@ -47,6 +48,20 @@ $ sudo apt-get install docker-ce docker-ce-cli containerd.io
 ```
 
 **5) Installの確認をします**
+
+```
+$ sudo docker run hello-world
+```
+
+**6) studentユーザーをdockerグループへ追加します**
+
+```
+$ sudo usermod -aG docker $USER
+```
+
+**6) ログアウトして、ログインし直します**
+
+**7) studentユーザーでdockerコマンドを確認します**
 
 ```
 $ sudo docker run hello-world
