@@ -34,7 +34,7 @@ $ echo data2 > file2
 ```
 $ vi Dockerfile
 ```
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/labfiles/Dockerfile_1.yaml)
+[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/labfiles/Dockerfile_1.yaml)
 
 **5) イメージをビルドします**
 ```
@@ -87,7 +87,7 @@ image        v1        44a30131cf90   2 minutes ago   6B
 
 **9) Dockerfileを変更します。COPY file2 /　を追加します。**
 
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/labfiles/Dockerfile_2.yaml)
+[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/labfiles/Dockerfile_2.yaml)
 <br>
 
 **10) イメージをビルドします。別のTAG名を指定します。キャッシュが使われているか確認します。**
@@ -121,7 +121,7 @@ IMAGE          CREATED          CREATED BY                                      
 
 **12) COPY命令を1つにするようにDockerfileを変更します**
 
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/labfiles/Dockerfile_3.yaml)
+[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/labfiles/Dockerfile_3.yaml)
 <br>
 
 **13) イメージをビルドします。ステップが少なくなっている事を確認します。キャッシュについても確認します。**
