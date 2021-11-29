@@ -1,11 +1,9 @@
----
+
 ## Lab1
 
 https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab1/Lab1.md
 
 ---
-
-
 ---
 
 Example plain HTML site using GitLab Pages.
