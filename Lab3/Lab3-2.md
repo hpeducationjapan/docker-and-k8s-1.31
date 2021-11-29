@@ -67,5 +67,5 @@ $ docker container run --rm hello:v1
 Hello, world!
 ```
 <br>
-[Next]
+[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/Lab3-3.md)
 
