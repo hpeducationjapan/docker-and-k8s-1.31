@@ -255,5 +255,8 @@ Features: AsynchDNS brotli GSS-API HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile
 ```
 root@f2a3d3365b00:/# exit
 ```
-
+<br>
+<br>
+<br>
+<br>  
 以上でこのラボは終了です。　　
