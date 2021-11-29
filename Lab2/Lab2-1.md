@@ -155,6 +155,6 @@ $ docker rm -f silly_goldwasser
 silly_goldwasser
 
 ```
-
-
-以上でこのタスクは終了です。
+<br>
+<br>
+[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab2/Lab2-2.md)
