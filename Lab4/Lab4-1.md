@@ -80,7 +80,7 @@ local     datavol2
 local     df51a5f01036113b7d3c5e3592b0f4e03144af9a096d75fe8f95a45c9fd6d0f0
 ```
 
-**) 匿名ボリュームを作成します。作成後確認してみましょう。**
+**7) 匿名ボリュームを作成します。作成後確認してみましょう。**
 ```
 $ docker volume create
 
