@@ -1,0 +1,4 @@
+FROM centos:latest
+MAINTAINER "your_name"
+RUN yum install -y httpd
+CMD ["/usr/sbin/httpd" , "-D" , "FOREGROUND"]
