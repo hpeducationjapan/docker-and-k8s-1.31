@@ -37,52 +37,27 @@ $ docker ps
 
 CONTAINER ID   IMAGE     COMMAND              CREATED         STATUS         PORTS                                     NAMES
 6078e70d6116   httpd     "httpd-foreground"   7 seconds ago   Up 6 seconds   0.0.0.0:49153->80/tcp, :::49153->80/tcp   web
-
-
-
 ```
 
-**1) **
+**5) 解放されたポート番号に接続してみます**
+```
+$ curl http://127.0.0.1:49153
+
+<html><body><h1>It works!</h1></body></html>
 ```
 
+**6) 外部IPを使ってブラウザからも見てみましょう**
+```
+http://< VMの外部IPアドレス>
+```
+![Lab5-1](/uploads/58a37890fcbda05690d730582a65ff54/Lab5-1.jpg)
+<br>
+
+**7) 作成したコンテナを削除しておきましょう**
+```
+$ docker rm -f $(docker ps -q)
 ```
 
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
+<br>
+<br>
+これでこのラボは終了です。
