@@ -77,6 +77,7 @@ $ docker inspect web1
             "nginx",
             "-g",
             "daemon off;"
+            ...
 
 ```
 何が表示されているか確認してみましょう。  
