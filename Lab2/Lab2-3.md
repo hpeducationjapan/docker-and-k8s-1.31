@@ -125,7 +125,7 @@ Status: Image is up to date for busybox:latest
 docker.io/library/busybox:latest
 ```
 
-**2) saveします**
+**12) saveします**
 ```
 $ docker image save busybox | gzip -c > busybox-save.tgz
 ```
@@ -152,4 +152,108 @@ Untagged: busybox@sha256:f7ca5a32c10d51aeda3b4d01c61c6061f497893d7f6628b92f822f7
 
 ```
 
-**2) **
+**15) loadします**
+```
+$ docker image load -i busybox-save.tgz
+
+Loaded image: busybox:latest
+```
+
+**16) Imageがloadされた事を確認します**
+```
+$ docker images
+
+REPOSITORY        TAG       IMAGE ID       CREATED       SIZE
+busybox           latest    16ea53ea7c65   5 weeks ago   1.24MB
+```
+
+**17) イメージの変更とコミット
+Ubuntuを使ってコンテナを起動します。名前をc1として会話型シェルを起動します。**
+```
+$ docker container run --name c1 -ti ubuntu
+```
+
+**18) curlがインストールされていない事を確認します。**
+```
+root@52076d31dec2:/# curl -V
+
+bash: curl: command not found
+```
+
+**19) curlをインストールします。Update後installします。**
+```
+root@52076d31dec2:/# apt-get update
+
+root@52076d31dec2:/# apt-get install -y curl
+
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+The following additional packages will be installed:
+
+```
+
+**20) curlがInstallされました。確認します。**
+```
+root@52076d31dec2:/# curl -V
+
+curl 7.68.0 (x86_64-pc-linux-gnu) libcurl/7.68.0 OpenSSL/1.1.1f zlib/1.2.11 brotli/1.0.7 libidn2/2.2.0 libpsl/0.21.0 (+libidn2/2.2.0) libssh/0.9.3/openssl/zlib nghttp2/1.40.0 librtmp/2.3
+Release-Date: 2020-01-08
+Protocols: dict file ftp ftps gopher http https imap imaps ldap ldaps pop3 pop3s rtmp rtsp scp sftp smb smbs smtp smtps telnet tftp
+Features: AsynchDNS brotli GSS-API HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM NTLM_WB PSL SPNEGO SSL TLS-SRP UnixSockets
+```
+
+**21) クリーンアップしてexitします**
+```
+root@52076d31dec2:/# apt-get clean
+root@52076d31dec2:/# history -c
+root@52076d31dec2:/# exit
+```
+
+**22) 変更をdocker diffで確認してみましょう**
+```
+$ docker diff c1
+
+C /root
+A /root/.bash_history
+C /var
+C /var/log
+C /var/log/apt
+C /var/log/apt/history.log
+...
+```
+
+**23) 変更をCommitします。ubuntu:curlという名前にします。**
+```
+$ docker commit -a "Name" -m "Add curl" c1 ubuntu:curl
+
+sha256:d0e87e6565666db6314380ce0bf72065c9cd51580897716e512bebd5d6e960ce
+```
+
+**24) Imageを確認します**
+```
+$ docker images
+
+REPOSITORY        TAG       IMAGE ID        CREATED          SIZE
+ubuntu            curl      d0e87e656566    8 seconds ago    120MB
+ubuntu            latest    ba6acccedd29    5 days ago       72.8MB
+```
+
+**25) 新しいImageでコンテナを作成してみます。curlが使える事を確認します。**
+```
+$ docker run --name c2 -ti ubuntu:curl
+
+root@f2a3d3365b00:/# curl -V
+
+curl 7.68.0 (x86_64-pc-linux-gnu) libcurl/7.68.0 OpenSSL/1.1.1f zlib/1.2.11 brotli/1.0.7 libidn2/2.2.0 libpsl/0.21.0 (+libidn2/2.2.0) libssh/0.9.3/openssl/zlib nghttp2/1.40.0 librtmp/2.3
+Release-Date: 2020-01-08
+Protocols: dict file ftp ftps gopher http https imap imaps ldap ldaps pop3 pop3s rtmp rtsp scp sftp smb smbs smtp smtps telnet tftp
+Features: AsynchDNS brotli GSS-API HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM NTLM_WB PSL SPNEGO SSL TLS-SRP UnixSockets
+```
+
+**26) コンテナからexitします**
+```
+root@f2a3d3365b00:/# exit
+```
+
+以上でこのラボは終了です。　　
