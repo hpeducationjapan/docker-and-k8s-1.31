@@ -226,4 +226,4 @@ kubectl des<Tab> n<Tab><Tab>
 
 以上でマスターノードのセットアップが完了しました。  
 <br>
-[Next]
+[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab6/Lab6-2.md)
