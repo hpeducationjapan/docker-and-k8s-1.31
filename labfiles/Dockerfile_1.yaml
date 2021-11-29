@@ -1,3 +1,0 @@
-FROM scratch
-MAINTAINER "your_name"
-COPY file1 /
