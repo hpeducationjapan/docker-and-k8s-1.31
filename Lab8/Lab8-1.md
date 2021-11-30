@@ -125,52 +125,56 @@ metadata:
     version: "2"
 ```
 
-**1) **
+**9) Podの状態を確認します **
+```
+master:~$ kubectl get pods
+
+NAME          READY   STATUS    RESTARTS   AGE
+kuard-msvmv   1/1     Running   0          17m
+kuard-n88fj   1/1     Running   0          44s
+kuard-ssn2d   1/1     Running   0          17m
+kuard-wwgsp   1/1     Running   0          17m
 ```
 
+**10) PodのLabelを確認します**
+```
+master:~$ kubectl get pods --show-labels
+
+NAME          READY   STATUS    RESTARTS   AGE   LABELS
+kuard-msvmv   1/1     Running   0          17m   app=kuard,version=2
+kuard-n88fj   1/1     Running   0          63s   app=kuard,version=2
+kuard-ssn2d   1/1     Running   0          17m   app=kuard,version=2
+kuard-wwgsp   1/1     Running   0          17m   app=kuard-other,version=2
+
+master:~$ kubectl get pods -l app=kuard
+
+NAME          READY   STATUS    RESTARTS   AGE
+kuard-msvmv   1/1     Running   0          18m
+kuard-n88fj   1/1     Running   0          119s
+kuard-ssn2d   1/1     Running   0          18m
 ```
 
-**1) **
+**11) ReplicaSetを削除します**
+```
+master:~$ kubectl delete rs kuard
+
+replicaset.apps "kuard" deleted
 ```
 
+**12) Podの状態を確認します。ReplicaSetから分離されたPodが残っています。**
+```
+master:~$ kubectl get pods
+
+NAME          READY   STATUS    RESTARTS   AGE
+kuard-wwgsp   1/1     Running   0          19m
 ```
 
-**1) **
+**13) Podを削除します**
 ```
+master:~$ kubectl delete pod kuard-wwgsp
 
+pod "kuard-wwgsp" deleted
 ```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
-
-**1) **
-```
-
-```
+<br>
+<br>
+[Next]
