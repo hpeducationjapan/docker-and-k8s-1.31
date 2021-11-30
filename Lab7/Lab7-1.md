@@ -12,7 +12,7 @@
 <br>
 <br>
 
-## Task1<br>Kubernetes Cluster Master Node Setup  
+## Task1<br>Podの作成とLabel設定  
 
 **1) nginxを動かすPodマニフェストを作成します**
 ```
