@@ -15,6 +15,18 @@ https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab2/
 
 https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab2/Lab2-3.md
 
+---
+## Lab3-Task1 Dockerfileを使ったイメージビルドとレイヤー、キャッシュの確認
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/Lab3-1.md
+
+## Lab3-Task2 Dockerfileを使う
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/Lab3-2.md
+
+## Lab3-Task3 httpdを起動する
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/Lab3-3.md
 
 ---
 
