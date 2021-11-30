@@ -1,4 +1,4 @@
-## Task2<br>ポートを解放する  
+## Task2<br>ポートを開放する  
 
 **1) 設定できるポートの範囲を見てみます**
 ```
@@ -7,7 +7,7 @@ $ cat /proc/sys/net/ipv4/ip_local_port_range
 32768   60999
 ```
 
-**2) httpdイメージでコンテナを起動します。-Pオプションでポートを解放します。**
+**2) httpdイメージでコンテナを起動します。-Pオプションでポートを開放します。**
 ```
 $ docker run --rm -d -P --name web httpd
 
@@ -39,7 +39,7 @@ CONTAINER ID   IMAGE     COMMAND              CREATED         STATUS         POR
 6078e70d6116   httpd     "httpd-foreground"   7 seconds ago   Up 6 seconds   0.0.0.0:49153->80/tcp, :::49153->80/tcp   web
 ```
 
-**5) 解放されたポート番号に接続してみます**
+**5) 開放されたポート番号に接続してみます**
 ```
 $ curl http://127.0.0.1:49153
 
