@@ -118,6 +118,7 @@ frontend-66b6c48dd5  0         0         0       26m   nginx        nginx:1.14.2
 ReplicaSetが２つ出来ています。違いはイメージのバージョンとDesiredのPod数です。  
 Deploymentはバージョンごとに異なるReplicaSetを作成してPodを管理しています。  
 Podの詳細も見ておきましょう。  
+<br>
 ```
 master:~$ kubectl get pods
 
