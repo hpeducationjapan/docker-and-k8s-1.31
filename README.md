@@ -1,17 +1,17 @@
-## Lab1
+## Lab1 Docker Install
 
 https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab1/Lab1.md
 
 ---
-## Lab2-Task1
+## Lab2-Task1 コンテナとイメージの操作
 
 https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab2/Lab2-1.md
 
-## Lab2-Task2
+## Lab2-Task2 既存のコンテナに接続する
 
 https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab2/Lab2-1.md
 
-## Lab2-Task3
+## Lab2-Task3 イメージを操作する
 
 https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab2/Lab2-3.md
 
@@ -29,67 +29,63 @@ https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/
 https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/Lab3-3.md
 
 ---
+## Lab4-Task1 名前付きボリュームの作成
 
-Example plain HTML site using GitLab Pages.
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab4/Lab4-1.md
 
-Learn more about GitLab Pages at https://pages.gitlab.io and the official
-documentation https://docs.gitlab.com/ce/user/project/pages/.
+## Lab4-Task2 匿名ボリューム、名前付きボリューム、外部ボリューム
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab4/Lab4-2.md
+
+---
+## Lab5-Task1 Private Networkの管理
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab5/Lab5-1.md
+
+## Lab5-Task2 ポートを開放する
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab5/Lab5-2.md
+
+---
+## Lab6-Task1 Kubernetes Cluster Master Node Setup
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab6/Lab6-1.md
+
+## Lab6-Task1 Kubernetes Cluster Worker Node Setup
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab6/Lab6-2.md
+
+---
+## Lab7-Task1 Podの作成とLabel設定
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab7/Lab7-1.md
+
+---
+## Lab8-Task1 ReplicaSet
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab8/Lab8-1.md
+
+## Lab8-Task2 Deployment
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab8/Lab8-2.md
+
+## Lab8-Task2 DaemonSet
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab8/Lab8-3.md
+
+---
+## Lab9-Task1 emptyDirを使ったPod内コンテナのファイル共有
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab9/Lab9-1.md
+
+## Lab9-Task2 hostpathを使う
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab9/Lab9-2.md
+
+---
+## Lab10-Task1 Serviceを作成する
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab10/Lab10-1.md
 
 ---
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
-
-- [GitLab CI](#gitlab-ci)
-- [GitLab User or Group Pages](#gitlab-user-or-group-pages)
-- [Did you fork this project?](#did-you-fork-this-project)
-- [Troubleshooting](#troubleshooting)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
-## GitLab CI
-
-This project's static Pages are built by [GitLab CI][ci], following the steps
-defined in [`.gitlab-ci.yml`](.gitlab-ci.yml):
-
-```
-image: alpine:latest
-
-pages:
-  stage: deploy
-  script:
-  - echo 'Nothing to do...'
-  artifacts:
-    paths:
-    - public
-  only:
-  - master
-```
-
-The above example expects to put all your HTML files in the `public/` directory.
-
-## GitLab User or Group Pages
-
-To use this project as your user/group website, you will need one additional
-step: just rename your project to `namespace.gitlab.io`, where `namespace` is
-your `username` or `groupname`. This can be done by navigating to your
-project's **Settings**.
-
-Read more about [user/group Pages][userpages] and [project Pages][projpages].
-
-## Did you fork this project?
-
-If you forked this project for your own use, please go to your project's
-**Settings** and remove the forking relationship, which won't be necessary
-unless you want to contribute back to the upstream project.
-
-## Troubleshooting
-
-1. CSS is missing! That means that you have wrongly set up the CSS URL in your
-   HTML files. Have a look at the [index.html] for an example.
-
-[ci]: https://about.gitlab.com/gitlab-ci/
-[index.html]: https://gitlab.com/pages/plain-html/blob/master/public/index.html
-[userpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#user-or-group-pages
-[projpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#project-pages
