@@ -114,11 +114,12 @@ NAME                 DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES      
 frontend-58b9b8ff79  3         3         3       49s   nginx        nginx:1.20.1   app=nginx,pod-template-hash=58b9b8ff79
 frontend-66b6c48dd5  0         0         0       26m   nginx        nginx:1.14.2   app=nginx,pod-template-hash=66b6c48dd5
 ```
-<br>
+
 ReplicaSetが２つ出来ています。違いはイメージのバージョンとDesiredのPod数です。  
 Deploymentはバージョンごとに異なるReplicaSetを作成してPodを管理しています。  
 Podの詳細も見ておきましょう。  
-<br>
+
+
 ```
 master:~$ kubectl get pods
 
