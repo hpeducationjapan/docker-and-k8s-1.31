@@ -177,4 +177,5 @@ pod "kuard-wwgsp" deleted
 ```
 <br>
 <br>
-[Next]
+[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab8/Lab8-2.md)
+
