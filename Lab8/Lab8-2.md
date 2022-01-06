@@ -68,7 +68,7 @@ frontend-66b6c48dd5-xddzb   1/1     Running   0          76s
 <br>
 何がおこったのでしょうか。  
 ReplicaSetはPod数を3に戻すように1つのPodを削除しました。DaemonSetはPod数を4に保とうとするので、ReplicaSetのreplicas設定を4にもどしました。  
-
+<br>
 **7) Deploymentでレプリカ数を3に戻します**
 ```
 master:~$ kubectl scale deployment frontend --replicas=3
