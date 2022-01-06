@@ -83,6 +83,19 @@ $ docker inspect web1
 ```
 何が表示されているか確認してみましょう。  
 
+**7) 7.	コンテナのIPアドレスを使ってNginxにアクセスしてみます**
+```
+$ curl 172.17.0.2
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>  
+...
+
+```
+
 <br>
 <br>
 [Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab2/Lab2-3.md)
