@@ -59,7 +59,8 @@ $ docker cp testfile web1:/
 $ docker exec web1 ls /
 bin
 boot
-dev
+...
+testfile
 ...
 
 ```
