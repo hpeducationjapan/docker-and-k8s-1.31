@@ -111,7 +111,7 @@ Successfully tagged image:v2
 
 **11) イメージのレイヤーを確認します。COPY命令ごとに2つのレイヤーが作成されています。**
 ```
-student@set0-master:~/build$ docker history image:v2
+$ docker history image:v2
 
 IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
 61ab0af3f2ba   2 minutes ago    /bin/sh -c #(nop) COPY file:79aff6515b2deefa…   6B
