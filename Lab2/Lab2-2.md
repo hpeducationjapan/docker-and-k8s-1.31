@@ -43,7 +43,7 @@ bin  boot  dev  docker-entrypoint.d  docker-entrypoint.sh  etc  home  lib  lib64
 root@f4179cf64f94:/# exit
 ```
 
-**4) コンテナにファイルをコピーしてみます。Web1からコピーしてみましょう。**
+**4) コンテナからファイルをコピーしてみます。Web1からコピーしてみましょう。**
 ```
 $ docker cp web1:/etc/nginx/nginx.conf .
 
