@@ -67,7 +67,7 @@ root@b415ed7554aa:/# ps -ef
 
 UID          PID    PPID  C  STIME  TTY          TIME        CMD
 root           1       0       0  06:34   pts/0       00:00:00  bash
-root          10      1       0  06:35   pts/0       00:00:00  ps -ef
+root          10       1       0  06:35   pts/0       00:00:00  ps -ef
 
 ```
 
