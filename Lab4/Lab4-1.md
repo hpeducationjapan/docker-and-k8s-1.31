@@ -74,10 +74,7 @@ example data
 $ docker volume ls
 
 DRIVER    VOLUME NAME
-local     bc89a4086e16b5cf6ce3500210dcaa856d1743049447879b9d98d5dd2f0045f2
 local     datavol1
-local     datavol2
-local     df51a5f01036113b7d3c5e3592b0f4e03144af9a096d75fe8f95a45c9fd6d0f0
 ```
 
 **7) 匿名ボリュームを作成します。作成後確認してみましょう。**
@@ -90,10 +87,7 @@ $ docker volume ls
 
 DRIVER        VOLUME NAME
 local         8eff73a9a488e595234a50c6a5dd21950b29bee2f46496dbc0a4ce04da250124
-local         bc89a4086e16b5cf6ce3500210dcaa856d1743049447879b9d98d5dd2f0045f2
 local         datavol1
-local         datavol2
-local         df51a5f01036113b7d3c5e3592b0f4e03144af9a096d75fe8f95a45c9fd6d0f0
 
 $ docker volume inspect 8eff73a9a488e595234a50c6a5dd21950b29bee2f46496dbc0a4ce04da250124
 
