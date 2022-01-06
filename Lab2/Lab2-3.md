@@ -114,7 +114,8 @@ denat/fedora-new                        0
 <ユーザー名>/fedora-new                  0
 ```
 
-**11)イメージのsave/load  busybox imageをpullしておきます**
+**11)イメージのsave/load  
+busybox imageをpullしておきます**
 ```
 $ docker pull busybox
 
@@ -167,7 +168,7 @@ REPOSITORY        TAG       IMAGE ID       CREATED       SIZE
 busybox           latest    16ea53ea7c65   5 weeks ago   1.24MB
 ```
 
-**17) イメージの変更とコミット
+**17) イメージの変更とコミット  
 Ubuntuを使ってコンテナを起動します。名前をc1として会話型シェルを起動します。**
 ```
 $ docker container run --name c1 -ti ubuntu
