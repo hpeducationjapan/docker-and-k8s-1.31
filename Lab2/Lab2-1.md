@@ -65,10 +65,9 @@ UBUNTU_CODENAME=focal
 ```
 root@b415ed7554aa:/# ps -ef
 
-UID          PID    PPID  C  STIME  TTY          TIME        CMD
-root           1       0       0  06:34   pts/0       00:00:00  bash
-root          10       1       0  06:35   pts/0       00:00:00  ps -ef
-
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 01:32 pts/0    00:00:00 bash
+root          10       1  0 01:33 pts/0    00:00:00 ps -ef
 ```
 
 **6) Ctrl/P, Ctrl/Qでデタッチします。その後コンテナを確認します。ubuntuコンテナの名前を確認します。**
