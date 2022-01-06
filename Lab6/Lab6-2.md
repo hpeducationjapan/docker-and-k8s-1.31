@@ -18,7 +18,9 @@ Get:3 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal-backports InRele
 Get:4 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal/universe amd64 Packages [8628 kB]
 Get:5 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal/universe Translation-en [5124 kB]
 ...
+
 worker:~# apt-get install -y docker.io
+
 Reading package lists... Done
 Building dependency tree
 Reading state information... Done
