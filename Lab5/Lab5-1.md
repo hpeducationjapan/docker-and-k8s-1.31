@@ -31,7 +31,7 @@ bridge name     bridge id               STP enabled     interfaces
 docker0         8000.024214ab45c7       no
 ```
 
-**2) 簡単なコンテナを作成してネットワーク設定を確認します**
+**2) 簡単なコンテナを作成してネットワーク設定を確認します。確認後exitします。**
 ```
 $ docker run -ti --rm busybox
 
@@ -72,6 +72,8 @@ ff02::2 ip6-allrouters
 
 nameserver 10.0.0.2
 search ap-northeast-1.compute.internal
+
+/ # exit
 ```
 
 **3) Private Networkを作成します。作成後確認してみましょう。**
