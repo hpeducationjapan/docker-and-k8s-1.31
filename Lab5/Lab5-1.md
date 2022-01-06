@@ -206,11 +206,18 @@ ff02::2 ip6-allrouters
 
 **11) host1にpingしてみます。自分で作成したPrivate Networkではホスト名でpingが可能です。**
 ```
-/ # ping host1
+/ # ping -c 5 host1
 
 PING host1 (172.18.0.2): 56 data bytes
-64 bytes from 172.18.0.2: seq=0 ttl=64 time=0.095 ms
-...
+64 bytes from 172.18.0.2: seq=0 ttl=64 time=0.078 ms
+64 bytes from 172.18.0.2: seq=1 ttl=64 time=0.086 ms
+64 bytes from 172.18.0.2: seq=2 ttl=64 time=0.086 ms
+64 bytes from 172.18.0.2: seq=3 ttl=64 time=0.092 ms
+64 bytes from 172.18.0.2: seq=4 ttl=64 time=0.089 ms
+
+--- host1 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 0.078/0.086/0.092 ms
 ```
 
 **12) exitしてコンテナを削除します**
