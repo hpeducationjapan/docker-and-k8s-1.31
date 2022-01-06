@@ -224,7 +224,7 @@ C /var/log/apt/history.log
 ...
 ```
 
-**23) 変更をCommitします。ubuntu:curlという名前にします。**
+**23) 変更をCommitします。Tagを設定してubuntu:curlという名前にします。**
 ```
 $ docker commit -a "Name" -m "Add curl" c1 ubuntu:curl
 
