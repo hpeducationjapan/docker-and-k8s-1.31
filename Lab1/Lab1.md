@@ -37,6 +37,12 @@ $  sudo apt-get install -y docker.io
 ```
 $ sudo docker run --rm hello-world
 
+latest: Pulling from library/hello-world
+2db29710123e: Pull complete
+Digest: sha256:2498fce14358aa50ead0cc6c19990fc6ff866ce72aeb5546e1d59caac3d0d60f
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
 ```
 **5) studentユーザーをdockerグループへ追加します**
 
