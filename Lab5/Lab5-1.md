@@ -14,7 +14,7 @@
 
 ## Task1<br>Private Networkの管理  
 
-**1) brctlツールのインストールをインストールしておきます**
+**1) brctlツールをインストールしておきます**
 ```
 $ sudo apt-get install -y bridge-utils
 [sudo] password for student:
