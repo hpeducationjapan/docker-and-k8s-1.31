@@ -85,6 +85,12 @@ root@two-containers:/usr/share/nginx/html# cat from-redis
 
 from redis
 ```
+
+**9) コンテナからexitします**
+```
+root@two-containers:/usr/share/nginx/html# exit
+```
+
 <br>
 <br>
 [Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab9/Lab9-2.md)
