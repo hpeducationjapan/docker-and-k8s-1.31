@@ -56,10 +56,12 @@ $ sudo usermod -aG docker $USER
 $ exit
 ```
 
-**7) studentユーザーでdockerコマンドを確認します**
+**7) studentユーザーでdockerコマンドを確認します。出力が変った事を確認しましょう。**
 
 ```
 $ docker run --rm hello-world
+
+Hello from Docker!
 ```
 
 **8) 更にdockerコマンドを確認してみましょう**
