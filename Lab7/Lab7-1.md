@@ -16,7 +16,7 @@
 
 **1) nginxを動かすPodマニフェストを作成します**
 ```
-vi pod.yaml
+master:~$ vi pod.yaml
 ```
 [pod.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab7/labfiles/pod.yaml)
 
