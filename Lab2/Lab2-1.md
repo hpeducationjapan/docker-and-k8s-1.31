@@ -145,6 +145,9 @@ $ docker ps
 CONTAINER ID   IMAGE     COMMAND   CREATED          STATUS               PORTS     NAMES
 b415ed7554aa   ubuntu    "bash"    12 minutes ago   Up 12 minutes                  silly_goldwasser
 
+$ docker rm web1
+
+web1
 ```
 
 **10) 10.	ubuntuコンテナを削除します。-f オプションで実行中でも削除できます。**
