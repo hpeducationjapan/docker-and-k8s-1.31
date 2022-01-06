@@ -90,7 +90,7 @@ root        3028       1  0 06:34 ?        00:00:00 /usr/bin/containerd-shim-run
 student     3095    1323  0 06:37 pts/0    00:00:00 grep --color=auto b415ed7554aa
 
 ```
-coontainerd-shimが確認できます。更にshimのPIDで検索します。bashが確認できます。  
+containerd-shimが確認できます。更にshimのPIDで検索します。bashが確認できます。  
 ```
 $ ps -ef | grep 302
 
