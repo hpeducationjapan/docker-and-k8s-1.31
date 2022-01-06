@@ -74,4 +74,3 @@ $ docker run --rm chuanwen/cowsay
 
 以上でこのタスクは終了です。
 
-[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab2/Lab2-1.md)
