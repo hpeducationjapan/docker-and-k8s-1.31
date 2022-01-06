@@ -9,8 +9,8 @@
 
 **Notices:**
 
-•	Master NodeはDocker Labで使っていたVMなのでDocker Install済みです。
-•	Worker NodeはDocker Installから実施します。
+•	Master NodeはDocker Labで使っていたVMなのでDocker Install済みです。  
+•	Worker NodeはDocker Installから実施します。  
 
   
 <br>
