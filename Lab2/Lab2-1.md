@@ -77,7 +77,7 @@ $ docker ps
 
 CONTAINER ID    IMAGE     COMMAND                      CREATED         STATUS          PORTS     NAMES
 b415ed7554aa    ubuntu    "bash"                       2 minutes ago   Up 2 minutes              silly_goldwasser
-2a970ae98f5b    nginx         "/docker-entrypoint.…"   3 minutes ago   Up 3 minutes    80/tcp    web1
+2a970ae98f5b    nginx     "/docker-entrypoint.…"       3 minutes ago   Up 3 minutes    80/tcp    web1
 
 ```
 
