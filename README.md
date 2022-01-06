@@ -105,5 +105,13 @@ https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab9/
 
 https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab10/Lab10-1.md
 
+<br>  
+
+---
+## Lab11-Task1 Sock Shop Demo
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab11/Lab11-1.md
+
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab10/Lab10-1.md
+
 ---
 
