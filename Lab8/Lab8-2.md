@@ -17,6 +17,9 @@ deployment.apps/frontend created
 ```
 master:~$ kubectl get deployment
 
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+frontend   3/3     3            3           5s
+
 master:~$ kubectl get rs
 
 NAME                  DESIRED   CURRENT   READY   AGE
