@@ -1,4 +1,3 @@
-
 ## Lab1 Docker Install
 
 https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab1/Lab1.md
@@ -12,7 +11,7 @@ https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab2/
 
 ## Lab2-Task2 既存のコンテナに接続する
 
-https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab2/Lab2-1.md
+https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab2/Lab2-2.md
 
 ## Lab2-Task3 イメージを操作する
 
