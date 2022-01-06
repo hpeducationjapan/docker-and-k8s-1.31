@@ -32,6 +32,7 @@ $ docker volume ls
 
 DRIVER    VOLUME NAME
 local     6f8ec82139165820db09b611a9fe074c29a5500819892706ccb07e83913412da
+local     datavol1
 ```
 
 **5) 名前付きボリュームをアタッチしたコンテナを作成します**
