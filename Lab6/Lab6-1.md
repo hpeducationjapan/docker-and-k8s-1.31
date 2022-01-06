@@ -85,7 +85,7 @@ kubectl set on hold.
 
 **8) kubaadm-config.yamlを作成します。kubernetesVersionはインストールしたkubeadmのバージョンと同じにします。**
 ```
-# vi kubaadm-config.yaml
+# vi kubeadm-config.yaml
 ```
 [kubaadm-config.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab5/labfiles/%23%20vi%20kubaadm-config.yaml)
 
