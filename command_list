@@ -24,4 +24,23 @@ $ docker rm web1
 
 ===
 $ docker images
+$ docker image pull fedora
+$ docker pull nginx:1.20.2
 
+$ docker image rm nginx
+
+$ docker login
+$ docker pull centos
+$ docker tag centos aeba/mycentos:new
+$ docker push aeba/mycentos:new
+
+$ docker commit -a "modified by user@id" -m "Add Service" web1 nginx:commit
+$ docker container diff web1
+
+$ docker image save nginx:commit | gzip -c > my_nginx.tgz
+$ docker image rm nginx:commit
+$ docker image load -i my_nginx.tgz
+
+$ docker image inspect centos
+$ docker image history centos
+$ docker search library
