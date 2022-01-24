@@ -44,3 +44,33 @@ $ docker image load -i my_nginx.tgz
 $ docker image inspect centos
 $ docker image history centos
 $ docker search library
+
+===
+$ docker volume create datavol1
+$ docker volume create
+$ docker volume inspect datavol1
+$ docker volume ls
+$ docker volume rm datavol1
+
+$ mkdir ~/test
+$ docker run -ti -v /home/student/test:/data centos
+$ touch /data/file1
+$ ls /data/file1
+^P^Q
+$ ls test
+
+===
+$ docker run -it --log-driver none alpine
+$ docker container run -dti busybox /bin/sh -c 'while true; do echo Hello; sleep 2; done'
+$ docker ps
+$ docker attach 882400e9d70f
+$ docker logs 882400e9d70f
+
+{
+  "log-driver": "syslog",
+  "log-opts": {
+    "syslog-address": "unixgram:////dev/log",
+    "syslog-facility": "daemon",
+    "tag": "{{.Name}}/{{.ID}}"
+  }
+}
