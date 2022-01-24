@@ -1,0 +1,24 @@
+$ docker ps
+$ docker ps -ql
+$ CONTAINER_ID=$(docker ps -ql)
+$ echo $CONTAINER_ID
+
+$ docker run centos
+$ docker run -d --name web1 nginx
+$ docker exec web1 env
+$ docker exec -ti web1 /bin/bash
+
+$ docker stop web1
+$ docker start web1
+
+$ docker container run -dti busybox /bin/sh -c 'while true; do echo Hello; sleep 2; done'
+$ docker attach ec28a04c63c0
+$ docker logs ec28a04c63c0
+
+$ docker cp web1:/etc/nginx/nginx.conf .
+$ docker cp web1:/etc -> web1_etc.tar
+
+$ docker inspect web1
+
+$ docker rm web1
+
