@@ -1,3 +1,5 @@
+=== container操作
+
 $ docker ps
 $ docker ps -ql
 $ CONTAINER_ID=$(docker ps -ql)
@@ -22,7 +24,8 @@ $ docker inspect web1
 
 $ docker rm web1
 
-===
+=== Image操作
+
 $ docker images
 $ docker image pull fedora
 $ docker pull nginx:1.20.2
@@ -45,7 +48,8 @@ $ docker image inspect centos
 $ docker image history centos
 $ docker search library
 
-===
+===　volume
+
 $ docker volume create datavol1
 $ docker volume create
 $ docker volume inspect datavol1
@@ -59,7 +63,8 @@ $ ls /data/file1
 ^P^Q
 $ ls test
 
-===
+===　log
+
 $ docker run -it --log-driver none alpine
 $ docker container run -dti busybox /bin/sh -c 'while true; do echo Hello; sleep 2; done'
 $ docker ps
@@ -80,4 +85,10 @@ $ vi /etc/docker/daemon.json
 $ systemctl restart docker
 $ docker container run --rm -d alpine echo Hello World
 $ tail ‐n1 /var/log/messages
+
+===　network
+
+$ docker run -dP --name web2 nginx 
+$ docker port web2
+$ curl 192.168.0.1:32769
 
