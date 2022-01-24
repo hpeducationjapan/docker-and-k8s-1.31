@@ -22,3 +22,6 @@ $ docker inspect web1
 
 $ docker rm web1
 
+===
+$ docker images
+
