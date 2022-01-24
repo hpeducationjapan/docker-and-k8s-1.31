@@ -66,6 +66,8 @@ $ docker ps
 $ docker attach 882400e9d70f
 $ docker logs 882400e9d70f
 
+centosのみ
+$ vi /etc/docker/daemon.json
 {
   "log-driver": "syslog",
   "log-opts": {
@@ -74,3 +76,8 @@ $ docker logs 882400e9d70f
     "tag": "{{.Name}}/{{.ID}}"
   }
 }
+
+$ systemctl restart docker
+$ docker container run --rm -d alpine echo Hello World
+$ tail ‐n1 /var/log/messages
+
