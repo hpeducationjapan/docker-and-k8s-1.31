@@ -180,4 +180,36 @@ $ kubectl get deployments
 $ kubectl get rs
 $ kubectl get pods
 
+$ kubectl set image deployment frontend nginx=nginx:1.20.1
+$ kubectl rollout history deployment frontend
+$ kubectl rollout history deployment frontend --revision=2
+$ kubectl rollout undo deployment frontend
+$ kubectl rollout undo deployment frontend --to-revision=2
+
+
+=== DaemonSets
+
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: ds-nginx
+spec:
+  selector:
+    matchLabels:
+      app: ds-app
+  template:
+    metadata:
+      labels:
+        app: ds-app
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.12
+          ports:
+            - containerPort: 80
+
+
+$ kubectl apply -f Daemonset.yaml
+$ kubectl get ds
+$ kubectl get pods
 
