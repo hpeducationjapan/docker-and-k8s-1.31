@@ -146,3 +146,38 @@ $ kubectl get rs
 $ kubectl get Pods
 
 
+=== Deployment
+
+$ kubectl create deployment nginx --image=nginx:1.14.2
+
+Deployment.yaml:
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.14.2
+        ports:
+        - containerPort: 80
+
+
+$ kubectl apply -f Deployment.yaml
+$ kubectl get deployments
+$ kubectl get rs
+$ kubectl get pods
+
+
