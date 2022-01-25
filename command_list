@@ -271,6 +271,42 @@ spec:
           name: task-pv-storage
 
 
+=== ComfigMap
+
+ConfigMap.yaml:
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: special-config
+  namespace: default
+data:
+  special.how: very
+
+
+$ kubectl describe cm special-config
+
+Pod-ConfigMap.yaml:
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dapi-test-pod
+spec:
+  containers:
+    - name: test-container
+      image: k8s.gcr.io/busybox
+      command: [ "/bin/sh", "-c", "env" ]
+      env:
+        - name: SPECIAL_LEVEL_KEY
+          valueFrom:
+            configMapKeyRef:
+              name: special-config
+              key: special.how
+  restartPolicy: Never
+
+$ kubectl logs dapi-test-pod
+
 
 
 
