@@ -115,3 +115,34 @@ $ kubectl describe pod <Pod名>
 
 起動したPod内のコンテナに接続する例
 $ kubectl exec -it <Pod名> -c <コンテナ名> -- /bin/bash
+
+$ kubectl get pods --show-labels
+$ kubectl get pods -l environment=production,tier=frontend
+
+=== ReplicaSet
+
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: frontend
+  labels:
+    tier: frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        tier: frontend
+    spec:
+      containers:
+      - name: php-redis
+        image: gcr.io/google-samples/gb-frontend:v4
+
+$ kubectl apply -f ReplicaSet.yaml
+$ kubectl get rs
+$ kubectl get Pods
+
+
