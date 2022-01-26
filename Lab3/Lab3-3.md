@@ -1,6 +1,6 @@
 ## Task3<br>httpdを起動する  
 
-Base Imageにcentosを使い、Build時にｈｔｔｐｄをインストールしてコンテナ実行時にhttpdを起動するコンテナイメージを作成します。  
+Base Imageにcentosを使い、Build時にhttpdをインストールしてコンテナ実行時にhttpdを起動するコンテナイメージを作成します。  
 
 **1) 新しくビルド用ディレクトリを作成します**
 ```
