@@ -13,7 +13,7 @@ https://docs.docker.com/engine/install/
 
 **Notices:**
 
-使用するUbuntuサーバーのログイン方法はインストラクターから提供します。
+使用するUbuntuサーバーのログイン方法はインストラクターから提供します。  
 この演習では「setX-master」ノードだけインストールすれば良いです。    
 
 
