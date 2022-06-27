@@ -1,4 +1,4 @@
-FROM centos:latest
+FROM ubuntu:latest
 MAINTAINER "your_name"
-RUN yum install -y httpd
-CMD ["/usr/sbin/httpd" , "-D" , "FOREGROUND"]
+RUN apt‐get update && apt‐get install ‐y apache2
+CMD ["apachectl", "‐D", "FOREGROUND"] 
