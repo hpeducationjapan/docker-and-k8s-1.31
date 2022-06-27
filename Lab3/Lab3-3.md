@@ -21,19 +21,20 @@ $ vi Dockerfile
 $ docker image build -t my_httpd .
 
 Sending build context to Docker daemon  2.048kB
-Step 1/4 : FROM centos:latest
-latest: Pulling from library/centos
-a1d0c7532777: Pull complete
-Digest: sha256:a27fd8080b517143cbbbab9dfb7c8571c40d67d534bbdee55bd6c473f432b177
-
-Complete!
-Removing intermediate container 94d513288c9a
- ---> 4aece80dfcaf
-Step 4/4 : CMD ["/usr/sbin/httpd" , "-D" , "FOREGROUND"]
- ---> Running in 9d5b30a40df8
-Removing intermediate container 9d5b30a40df8
- ---> 2ec73fcf873a
-Successfully built 2ec73fcf873a
+Step 1/4 : FROM ubuntu:latest
+ ‐‐‐> 27941809078c
+Step 2/4 : MAINTAINER "your_name"
+ ‐‐‐> Using cache
+ ‐‐‐> 928ac1ce6862
+Step 3/4 : RUN apt‐get update && apt‐get install ‐y apache2
+ ‐‐‐> Running in d7a96c219f57
+‐‐‐> 893d809671ad
+…
+Step 4/4 : CMD ["apachectl", "‐D", "FOREGROUND"]
+ ‐‐‐> Running in 74adf509a98e
+Removing intermediate container 74adf509a98e
+ ‐‐‐> 227a6998b568
+Successfully built 227a6998b568
 Successfully tagged my_httpd:latest
 ```
 
