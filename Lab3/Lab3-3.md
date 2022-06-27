@@ -1,6 +1,6 @@
-## Task3<br>httpdを起動する  
+## Task3<br>Apacheを起動する  
 
-Base Imageにcentosを使い、Build時にhttpdをインストールしてコンテナ実行時にhttpdを起動するコンテナイメージを作成します。  
+Base ImageにUbuntuを使い、Build時にApacheをインストールしてコンテナ実行時にhttpdを起動するコンテナイメージを作成します。  
 
 **1) 新しくビルド用ディレクトリを作成します**
 ```
@@ -49,7 +49,7 @@ e31390bc16e936d114661296b36bbb7211a91c55e150104dd1003640110eb44f
 ```
 http://< VMの外部IPアドレス>
 ```
-![Lab3-1](/uploads/15ffd1dd6d6c4c7c50452f00acaef260/Lab3-1.jpg)
+![Lab3-1-2](/uploads/d1b1ea738f5942643cb4e8b95be4f2bc/Lab3-1-2.png)
 
 **6) ホームディレクトリに戻っておきましょう。また、作成したコンテナを削除しておきましょう。**
 ```
