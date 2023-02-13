@@ -151,18 +151,19 @@ $ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 **12) Calicoネットワークプラグインの設定ファイルをダウンロードします**
 ```
-$  wget https://docs.projectcalico.org/manifests/calico.yaml
+$ wget https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/raw/master/Lab6/labfiles/calico.yaml
 
---2021-11-09 13:24:38--  https://docs.projectcalico.org/manifests/calico.yaml
-Resolving docs.projectcalico.org (docs.projectcalico.org)... 104.248.148.229, 178.128.126.116, 2406:da18:880:3802:bc32:fc44:302b:aad2, ...
-Connecting to docs.projectcalico.org (docs.projectcalico.org)|104.248.148.229|:443... connected.
+
+--2023-02-13 14:45:32--  https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/raw/master/Lab6/labfiles/calico.yaml
+Resolving gitlab.com (gitlab.com)... 172.65.251.78, 2606:4700:90:0:f22e:fbec:5bed:a9b9
+Connecting to gitlab.com (gitlab.com)|172.65.251.78|:443... connected.
 HTTP request sent, awaiting response... 200 OK
-Length: 217525 (212K) [text/yaml]
+Length: 235185 (230K) [text/plain]
 Saving to: ‘calico.yaml’
 
-calico.yaml                                100%[===============================>] 212.43K   663KB/s    in 0.3s
+calico.yaml                      [==========================>] 229.67K  1.25MB/s    in 0.2s
 
-2021-11-09 13:24:39 (663 KB/s) - ‘calico.yaml’ saved [217525/217525]
+2023-02-13 14:45:34 (1.25 MB/s) - ‘calico.yaml’ saved [235185/235185]
 ```
 
 **13) calicoをインストールします**
