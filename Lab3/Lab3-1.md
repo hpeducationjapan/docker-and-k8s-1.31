@@ -40,19 +40,47 @@ $ vi Dockerfile
 ```
 $ docker image build .
 
-Sending build context to Docker daemon  3.072kB
-Step 1/3 : FROM scratch
- --->
-Step 2/3 : MAINTAINER "your_name"
- ---> Running in 28bb0c9a9baf
-Removing intermediate container 28bb0c9a9baf
- ---> 240507c7d7ce
-Step 3/3 : COPY file1 /
- ---> 44a30131cf90
-Successfully built 44a30131cf90
+
+[+] Building 0.2s (5/5) FINISHED
+ => [internal] load .dockerignore
+ => => transferring context: 2B
+ => [internal] load build definition from Dockerfile
+ => => transferring dockerfile: 87B
+ => [internal] load build context
+ => => transferring context: 38B
+ => [1/1] COPY file1 /
+ => exporting to image
+ => => exporting layers
+ => => writing image sha256:356f8e62234395f58fe4add028e4dcdab8eaae6fe768b21e2f122e00
 ```
 
-**6) 作成されたイメージを確認します。名前とTAGが\<none\>になっています。これがダングリングイメージです。**
+**6) 参考：進行状況のステップを表示するには　--progress=plain　オプションを使います**
+```
+$ docker image build --progress=plain .
+
+
+#1 [internal] load .dockerignore
+#1 transferring context: 2B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 86B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 26B done
+#3 DONE 0.0s
+
+#4 [1/1] COPY file1 /
+#4 CACHED
+
+#5 exporting to image
+#5 exporting layers done
+#5 writing image sha256:356f8e62234395f58fe4add028e4dcdab8eaae6fe768b21e2f122e00b5e713cb done
+#5 DONE 0.0s
+```
+
+**7) 作成されたイメージを確認します。名前とTAGが\<none\>になっています。これがダングリングイメージです。**
 ```
 $ docker image ls
 
@@ -60,21 +88,31 @@ REPOSITORY   TAG       IMAGE ID       CREATED          SIZE
 <none>       <none>    44a30131cf90   29 seconds ago   6B
 ```
 
-**7) 再度イメージをビルドします。今回はTAGを指定します。各Stepでキャッシュが使われたか確認してください。処理時間が早くなった事も確認できます。**
+**8) 再度イメージをビルドします。今回はTAGを指定します。各Stepでキャッシュが使われたか確認してください。処理時間が早くなった事も確認できます。出力確認のため　--progressオプションを使いましょう。**
 ```
-$ docker image build -t image:v1 .
+$ docker image build --progress=plain -t image:v1 .
 
-Sending build context to Docker daemon  3.072kB
-Step 1/3 : FROM scratch
- --->
-Step 2/3 : MAINTAINER "your_name"
- ---> Using cache
- ---> 240507c7d7ce
-Step 3/3 : COPY file1 /
- ---> Using cache
- ---> 44a30131cf90
-Successfully built 44a30131cf90
-Successfully tagged image:v1
+
+#1 [internal] load .dockerignore
+#1 transferring context: 2B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 86B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 26B done
+#3 DONE 0.0s
+
+#4 [1/1] COPY file1 /
+#4 CACHED
+
+#5 exporting to image
+#5 exporting layers done
+#5 writing image sha256:356f8e62234395f58fe4add028e4dcdab8eaae6fe768b21e2f122e00b5e713cb done
+#5 naming to docker.io/library/image:v1 done
+#5 DONE 0.0s
 ```
 
 **8) イメージを確認します。キャッシュされたレイヤーを使用してTAGが設定されました。**
@@ -87,67 +125,91 @@ image        v1        44a30131cf90   2 minutes ago   6B
 
 **9) Dockerfileを変更します。COPY file2 /　を追加します。**
 
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/labfiles/Dockerfile_2.yaml)
+[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab3/labfiles/Dockerfile_2.yaml)
 <br>
 
-**10) イメージをビルドします。別のTAG名を指定します。キャッシュが使われているか確認します。**
+**10) イメージをビルドします。別のTAG名を指定します。キャッシュが使われているか確認します。出力確認のため　--progressオプションを使いましょう。**
 ```
-$ docker image build -t image:v2 .
+$ docker image build --progress=plain -t image:v2 .
 
-Sending build context to Docker daemon  4.096kB
-Step 1/4 : FROM scratch
- --->
-Step 2/4 : MAINTAINER "your_name"
- ---> Using cache
- ---> 240507c7d7ce
-Step 3/4 : COPY file1 /
- ---> Using cache
- ---> 44a30131cf90
-Step 4/4 : COPY file2 /
- ---> 61ab0af3f2ba
-Successfully built 61ab0af3f2ba
-Successfully tagged image:v2
+
+#1 [internal] load .dockerignore
+#1 transferring context: 2B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 99B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 66B done
+#3 DONE 0.0s
+
+#4 [1/2] COPY file1 /
+#4 CACHED
+
+#5 [2/2] COPY file2 /
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 writing image sha256:ef391396c106bbf6659a7a493f121c64c105bbf427ee6cd16e3777b754d08b1f done
+#6 naming to docker.io/library/image:v2 done
+#6 DONE 0.0s
 ```
 
 **11) イメージのレイヤーを確認します。COPY命令ごとに2つのレイヤーが作成されています。**
 ```
 $ docker history image:v2
 
-IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
-61ab0af3f2ba   2 minutes ago    /bin/sh -c #(nop) COPY file:79aff6515b2deefa…   6B
-44a30131cf90   10 minutes ago   /bin/sh -c #(nop) COPY file:a571a1ecca02bdbc…   6B
-240507c7d7ce   10 minutes ago   /bin/sh -c #(nop)  MAINTAINER "your_name"       0B
+IMAGE          CREATED       CREATED BY                SIZE      COMMENT
+ef391396c106   5 hours ago   COPY file2 / # buildkit   6B        buildkit.dockerfile.v0
+<missing>      6 hours ago   COPY file1 / # buildkit   6B        buildkit.dockerfile.v0
+<missing>      6 hours ago   MAINTAINER "your_name"    0B        buildkit.dockerfile.v0
 ```
 
 **12) COPY命令を1つにするようにDockerfileを変更します**
 
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/labfiles/Dockerfile_3.yaml)
+[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab3/labfiles/Dockerfile_3.yaml)
 <br>
 
-**13) イメージをビルドします。ステップが少なくなっている事を確認します。キャッシュについても確認します。**
+**13) イメージをビルドします。ステップが少なくなっている事を確認します。キャッシュについても確認します。出力確認のため　--progressオプションを使いましょう。**
 ```
-$ docker image build -t image:v3 .
+$ docker image build --progress=plain -t image:v3 .
 
-Sending build context to Docker daemon  4.096kB
-Step 1/3 : FROM scratch
- --->
-Step 2/3 : MAINTAINER "your_name"
- ---> Using cache
- ---> 240507c7d7ce
-Step 3/3 : COPY file* /
- ---> 50856b864e06
-Successfully built 50856b864e06
-Successfully tagged image:v3
+
+#1 [internal] load .dockerignore
+#1 transferring context: 2B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 86B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 50B done
+#3 DONE 0.0s
+
+#4 [1/1] COPY file* /
+#4 CACHED
+
+#5 exporting to image
+#5 exporting layers done
+#5 writing image sha256:b6f12af4c7b2e5e1bd7b2365c6083bc6eaa911dcd520cb62e417a6c2e47054a1 done
+#5 naming to docker.io/library/image:v3 done
+#5 DONE 0.0s
 ```
 
 **14) 作成されたイメージのレイヤーを確認します**
 ```
 $ docker image history image:v3
 
-IMAGE          CREATED              CREATED BY                                      SIZE      COMMENT
-50856b864e06   About a minute ago   /bin/sh -c #(nop) COPY multi:e35ffe6c1c0bb20…   12B
-240507c7d7ce   15 minutes ago       /bin/sh -c #(nop)  MAINTAINER "your_name"       0B
+IMAGE          CREATED       CREATED BY                SIZE      COMMENT
+b6f12af4c7b2   5 hours ago   COPY file* / # buildkit   12B       buildkit.dockerfile.v0
+<missing>      5 hours ago   MAINTAINER "your_name"    0B        buildkit.dockerfile.v0
 ```
 <br>
 <br>
-[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/Lab3-2.md)
+[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab3/Lab3-2.md)
+
+[Top](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26)
