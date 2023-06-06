@@ -13,29 +13,21 @@ $ cd httpd
 ```
 $ vi Dockerfile
 ```
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab3/labfiles/Dockerfile_5.yaml)
+[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab3/labfiles/Dockerfile_5.yaml)
 <br>
 
 **3) イメージをビルドします**
 ```
 $ docker image build -t my_httpd .
 
-Sending build context to Docker daemon  2.048kB
-Step 1/4 : FROM ubuntu:latest
- ‐‐‐> 27941809078c
-Step 2/4 : MAINTAINER "your_name"
- ‐‐‐> Using cache
- ‐‐‐> 928ac1ce6862
-Step 3/4 : RUN apt‐get update && apt‐get install ‐y apache2
- ‐‐‐> Running in d7a96c219f57
-‐‐‐> 893d809671ad
-…
-Step 4/4 : CMD ["apachectl", "‐D", "FOREGROUND"]
- ‐‐‐> Running in 74adf509a98e
-Removing intermediate container 74adf509a98e
- ‐‐‐> 227a6998b568
-Successfully built 227a6998b568
-Successfully tagged my_httpd:latest
+[+] Building 37.4s (7/7) FINISHED
+ => [internal] load build definition from Dockerfile
+ => => transferring dockerfile: 170B
+ => [internal] load .dockerignore
+ => => transferring context: 2B
+ => [internal] load metadata for docker.io/library/ubuntu:latest
+ => [auth] library/ubuntu:pull token for registry-1.docker.io
+....
 ```
 
 **4) コンテナを起動します**
@@ -60,3 +52,7 @@ $ docker container rm -f $(docker ps -aq)
 <br>
 <br>
 以上でこのラボは終了です。
+<br>
+<br>
+[Top](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26)
+
