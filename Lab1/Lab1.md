@@ -4,20 +4,25 @@
 
 **目的:**
 
-このラボを完了すると、次のことができるようになります。
-Docker Engineのインストール
-Containerd コンテナランタイムのインストール
+このラボを完了すると、次のことができるようになります。  
+
+- Docker Engineのインストール
+- Containerd コンテナランタイムのインストール
 
 
 **Notices:**
 
-使用するUbuntuサーバーのログイン方法はインストラクターから提供します。
-studentユーザーでdockerコマンドが使用できるようにGroupに追加します。  
-Installの詳細は以下を参照して下さい。  
+
+- 使用するUbuntuサーバーのログイン方法はインストラクターから提供します。
+
+- studentユーザーでdockerコマンドが使用できるようにGroupに追加します。  
+
+- Installの詳細は以下を参照して下さい。  
 https://docs.docker.com/engine/install/  
-この演習では「setX-master」ノードだけインストールしてください。    
+- この演習では「setX-master」ノードだけインストールしてください。    
 
 
+<br>
 
 **1) 各自アサインされたユーザーでUbuntuサーバーにログインします**
 
