@@ -29,11 +29,11 @@ $ vi Dockerfile
 $ docker image build -t hello:v1 .
 
 [+] Building 9.0s (10/10) FINISHED
- => [internal] load build definition from Dockerfile                                                                                                                 
+ => [internal] load build definition from Dockerfile
  => => transferring dockerfile: 161B 
- => [internal] load .dockerignore     
- => => transferring context: 2B        
- => [internal] load metadata for docker.io/library/alpine:3.9  
+ => [internal] load .dockerignore
+ => => transferring context: 2B      
+ => [internal] load metadata for docker.io/library/alpine:3.9
  => [auth] library/alpine:pull token for registry-1.docker.io 0.0s
  => [1/4] FROM
 ....
