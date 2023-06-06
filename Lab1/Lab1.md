@@ -42,7 +42,7 @@ $ sudo -i
 ```
 **4) Docker GPG Keyを追加します**
 ```
-# # curl -fsSL https://download.docker.com/linux/ubuntu/gpg |sudo gpg --dearmor \
+# curl -fsSL https://download.docker.com/linux/ubuntu/gpg |sudo gpg --dearmor \
 -o /usr/share/keyrings/docker-archive-keyring.gpg
 
 ```
