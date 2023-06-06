@@ -98,7 +98,6 @@ Hello from Docker!
 ● docker.service - Docker Application Container Engine
      Loaded: loaded (/lib/systemd/system/docker.service; enabled; vendor preset: enabled)
      Active: active (running) since Tue 2023-06-06 09:30:00 JST; 5h 4min ago
-
 ....
 ```
 
