@@ -115,7 +115,7 @@ $ docker image build --progress=plain -t image:v1 .
 #5 DONE 0.0s
 ```
 
-**8) イメージを確認します。キャッシュされたレイヤーを使用してTAGが設定されました。**
+**9) イメージを確認します。キャッシュされたレイヤーを使用してTAGが設定されました。**
 ```
 $ docker image ls
 
@@ -123,12 +123,12 @@ REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
 image        v1        44a30131cf90   2 minutes ago   6B
 ```
 
-**9) Dockerfileを変更します。COPY file2 /　を追加します。**
+**10) Dockerfileを変更します。COPY file2 /　を追加します。**
 
 [Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab3/labfiles/Dockerfile_2.yaml)
 <br>
 
-**10) イメージをビルドします。別のTAG名を指定します。キャッシュが使われているか確認します。出力確認のため　--progressオプションを使いましょう。**
+**11) イメージをビルドします。別のTAG名を指定します。キャッシュが使われているか確認します。出力確認のため　--progressオプションを使いましょう。**
 ```
 $ docker image build --progress=plain -t image:v2 .
 
@@ -158,7 +158,7 @@ $ docker image build --progress=plain -t image:v2 .
 #6 DONE 0.0s
 ```
 
-**11) イメージのレイヤーを確認します。COPY命令ごとに2つのレイヤーが作成されています。**
+**12) イメージのレイヤーを確認します。COPY命令ごとに2つのレイヤーが作成されています。**
 ```
 $ docker history image:v2
 
@@ -168,12 +168,12 @@ ef391396c106   5 hours ago   COPY file2 / # buildkit   6B        buildkit.docker
 <missing>      6 hours ago   MAINTAINER "your_name"    0B        buildkit.dockerfile.v0
 ```
 
-**12) COPY命令を1つにするようにDockerfileを変更します**
+**13) COPY命令を1つにするようにDockerfileを変更します**
 
 [Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab3/labfiles/Dockerfile_3.yaml)
 <br>
 
-**13) イメージをビルドします。ステップが少なくなっている事を確認します。キャッシュについても確認します。出力確認のため　--progressオプションを使いましょう。**
+**14) イメージをビルドします。ステップが少なくなっている事を確認します。キャッシュについても確認します。出力確認のため　--progressオプションを使いましょう。**
 ```
 $ docker image build --progress=plain -t image:v3 .
 
@@ -200,7 +200,7 @@ $ docker image build --progress=plain -t image:v3 .
 #5 DONE 0.0s
 ```
 
-**14) 作成されたイメージのレイヤーを確認します**
+**15) 作成されたイメージのレイヤーを確認します**
 ```
 $ docker image history image:v3
 
