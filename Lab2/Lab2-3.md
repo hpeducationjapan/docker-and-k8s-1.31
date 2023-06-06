@@ -44,11 +44,23 @@ kroniak/ssh-client   Little docker image based on alpine with ssh…     38     
 jenkins/ssh-slave    A Jenkins slave using SSH to establish conne…     37        [OK]
 vieux/sshfs          sshfs docker volume plugin                        29
 ```
-参考：ImageのTagまで表示したい時はcurlコマンドでREST APIを使って取得できます。  
+参考：ImageのTagまで表示したい時は以下のようなcurlコマンドで取得できます。  
 ```
-$ curl https://registry.hub.docker.com/v1/repositories/ubuntu/tags
+$ curl https://hub.docker.com/v2/repositories/library/ubuntu/tags |python3 -m json.tool | grep \"name\":
 
-[{"layer": "", "name": "latest"}, {"layer": "", "name": "10.04"}, {"layer": "", "name": "12.04"},
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 20698    0 20698    0     0  41562      0 --:--:-- --:--:-- --:--:-- 41478
+            "name": "latest",
+            "name": "rolling",
+            "name": "mantic-20230520",
+            "name": "mantic",
+            "name": "lunar-20230522",
+            "name": "lunar",
+            "name": "jammy-20230522",
+            "name": "jammy",
+            "name": "devel",
+            "name": "bionic-20230530",
 ```
 
 **5) イメージをダウンロードします**
