@@ -123,7 +123,9 @@ $ exit
 ```
 $ docker run --rm hello-world
 
+....
 Hello from Docker!
+....
 ```
 
 **8) 更にdockerコマンドを確認してみましょう**
