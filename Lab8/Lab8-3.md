@@ -4,7 +4,7 @@
 ```
 master:~$ vi ds.yaml
 ```
-[ds.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab8/labfiles/ds.yaml)
+[ds.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab8/labfiles/ds.yaml)
 
 **2) DaemonSetを作成します**
 ```
@@ -39,3 +39,6 @@ kuard-vpwk2    1/1     Running   0          22s   192.168.108.7     set99-master
 <br>
 <br>
 以上でこのラボは終了です。
+<br>
+<br>
+[Top](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26)
