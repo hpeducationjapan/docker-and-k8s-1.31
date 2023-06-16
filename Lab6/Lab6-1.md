@@ -20,18 +20,92 @@
 
 **1) rootにスイッチします**
 ```
-$ sudo -i
+student@cp:~$ sudo -i
 [sudo] password for student:
-#
+root@cp:~#
 ```
-通常はこのタイミングでDockerのInstallが必要ですが、このVMはInstall済みです。
-<br>
 
-**2) Kubernetes 用に新しいリポジトリを追加します。/etc/apt/sources.list.d/kubernetes.list を作成して1行追加します。**
+**2) swap を無効化していない場合は、無効化してください。クラウドプロバイダーは、swap をイメージ内で無効化しています。**
 ```
-# vi /etc/apt/sources.list.d/kubernetes.list
+root@cp:~# swapoff -a
+```
+
+**3) モジュールが利用可能になるよう、ロードします。**
+```
+root@cp:~# modprobe overlay
+root@cp:~# modprobe br_netfilter
+
+```
+
+**4) Kernel のネットワークを、必要なトラフィックを許可するように更新します。復帰文字の後もコマンドが続くことを示すため、シェ
+ルが大なり記号 (>) を付加することに注意して下さい。**
+```
+root@cp:~# cat << EOF | tee /etc/sysctl.d/kubernetes.conf
+net.bridge.bridge-nf-call-iptables = 1
+net.ipv4.ip_forward = 1
+EOF
+
+net.bridge.bridge-nf-call-iptables = 1
+net.ipv4.ip_forward = 1
+```
+
+**5) 変更が現在のカーネルでも利用されるようにします。**
+```
+root@cp:~# sysctl --system
+
+
+* Applying /etc/sysctl.d/10-console-messages.conf ...
+kernel.printk = 4 4 1 7
+* Applying /etc/sysctl.d/10-ipv6-privacy.conf ...
+net.ipv6.conf.all.use_tempaddr = 2
+net.ipv6.conf.default.use_tempaddr = 2
+* Applying /etc/sysctl.d/10-kernel-hardening.conf ...
+kernel.kptr_restrict = 1
+< 省略 >
+```
+
+**6) ソフトウェアのインストールに必要な鍵をインストールします**
+```
+root@cp:~# sudo mkdir -p /etc/apt/keyrings
+
+root@cp:~# curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+
+root@cp:~# echo \
+"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+https://download.docker.com/linux/ubuntu \
+$(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+
+```
+
+**7) 通常はこのタイミングでcontainerdのInstallが必要ですが、このVMはInstall済みなので設定変更のみを行います**
+```
+root@cp:~# containerd config default | tee /etc/containerd/config.toml
+
+root@cp:~# sed -e 's/SystemdCgroup = false/SystemdCgroup = true/g' -i /etc/containerd/config.toml
+
+root@cp:~# systemctl restart containerd
+
+
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
+< 省略 >
+
+
+```
+
+
+**8) Kubernetes 用に新しいリポジトリを追加します。/etc/apt/sources.list.d/kubernetes.list を作成して1行追加します。**
+```
+vim /etc/apt/sources.list.d/kubernetes.list
+
+deb http://apt.kubernetes.io/ kubernetes-xenial main
 ```
 [kubernetes.list](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab5/labfiles/kubernetes.list)
+
+
 
 **3) パッケージ用に GPG キーを追加します**
 ```
