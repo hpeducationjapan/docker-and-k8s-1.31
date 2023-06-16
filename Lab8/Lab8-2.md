@@ -4,7 +4,7 @@
 ```
 master:~$ vi deployment.yaml
 ```
-[deployment.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab8/labfiles/deployment.yaml)
+[deployment.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab8/labfiles/deployment.yaml)
 
 **2) Deploymentを作成します**
 ```
@@ -235,4 +235,7 @@ Pod Template:
 
 <br>
 <br>
-[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab8/Lab8-3.md)
+[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab8/Lab8-3.md)  
+
+[Top](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26)  
+
