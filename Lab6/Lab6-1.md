@@ -99,25 +99,24 @@ The following packages were automatically installed and are no longer required:
 
 **8) Kubernetes 用に新しいリポジトリを追加します。/etc/apt/sources.list.d/kubernetes.list を作成して1行追加します。**
 ```
-vim /etc/apt/sources.list.d/kubernetes.list
+root@cp:~# vim /etc/apt/sources.list.d/kubernetes.list
 
 deb http://apt.kubernetes.io/ kubernetes-xenial main
 ```
 [kubernetes.list](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab5/labfiles/kubernetes.list)
 
 
-
-**3) パッケージ用に GPG キーを追加します**
+**9) パッケージ用に GPG キーを追加します**
 ```
-# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
+root@cp:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
 
 OK
 
 ```
 
-**4) 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
+**10) 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
 ```
-# apt-get update
+root@cp:~# apt-get update
 
 Hit:1 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal InRelease
 Hit:2 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal-updates InRelease
@@ -130,9 +129,9 @@ Reading package lists... Done
 
 ```
 
-**5) kubeadm, kubelet, kubectl ソフトウェアをインストールします。バージョン1.21.1を指定します。**
+**11) kubeadm, kubelet, kubectl ソフトウェアをインストールします。頻繁にリリースされているので、コマンドラインでイコールサイン (=) とバージョン情報を省けば、最新のリリースをインストールできます。ここではバージョン1.26.1を指定します。**
 ```
-# apt-get install -y kubeadm=1.21.1-00 kubelet=1.21.1-00 kubectl=1.21.1-00
+root@cp:~# apt-get install -y kubeadm=1.26.1-00 kubelet=1.26.1-00 kubectl=1.26.1-00
 
 Reading package lists... Done
 Building dependency tree
@@ -140,26 +139,26 @@ Reading state information... Done
 ...
 ```
 
-**6) バージョンを固定します**
+**12) バージョンを固定します**
 ```
-#  apt-mark hold kubelet kubeadm kubectl
+root@cp:~# apt-mark hold kubelet kubeadm kubectl
 
 kubelet set on hold.
 kubeadm set on hold.
 kubectl set on hold.
 ```
 
-**7) 7hostsファイルのsetXX-masterにk8scpエイリアスを追加します**
+**13) 7hostsファイルのsetXX-masterにk8scpエイリアスを追加します**
 ```
-# vi /etc/hosts
+root@cp:~# vi /etc/hosts
 
 例：
 10.0.0.30       set99-master k8scp
 ```
 
-**8) kubaadm-config.yamlを作成します。kubernetesVersionはインストールしたkubeadmのバージョンと同じにします。**
+**14) kubaadm-config.yamlを作成します。kubernetesVersionはインストールしたkubeadmのバージョンと同じにします。**
 ```
-# vi kubeadm-config.yaml
+root@cp:~# vi kubeadm-config.yaml
 ```
 [kubaadm-config.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab5/labfiles/%23%20vi%20kubaadm-config.yaml)
 
