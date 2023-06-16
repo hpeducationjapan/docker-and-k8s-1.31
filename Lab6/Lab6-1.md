@@ -162,11 +162,11 @@ root@cp:~# vi kubeadm-config.yaml
 ```
 [kubaadm-config.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab5/labfiles/%23%20vi%20kubaadm-config.yaml)
 
-**9) Clusterを構成します。ログを保存するためteeを利用します。**
+**15) Clusterを構成します。ログを保存するためteeを利用します。**
 ```
-# kubeadm init --config=kubeadm-config.yaml --upload-certs | tee kubeadm-init.out
+root@cp:~# kubeadm init --config=kubeadm-config.yaml --upload-certs | tee kubeadm-init.out
 
-[init] Using Kubernetes version: v1.21.1
+[init] Using Kubernetes version: v1.26.1
 [preflight] Running pre-flight checks
         [WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the Docker cgroup driver. The recommended driver is "systemd". Please follow the guide at https://kubernetes.io/docs/setup/cri/
 [preflight] Pulling images required for setting up a Kubernetes cluster
@@ -208,26 +208,25 @@ kubeadm join k8scp:6443 --token 46fq07.eaiu2i7dnh8aq4zw \
 この後実施するコマンドが表示されています。また、最後に表示されるJoinコマンドをメモしておいてください。ワーカーノードの追加で使用します。
 <br>
 
-**10) rootユーザーから抜けます**
+**16) rootユーザーから抜けます**
 ```
-# exit
+root@cp:~# exit
 
 logout
 ```
 
 **11) studentアカウントでクラスター管理ができるように設定を行います。これはログに含まれています。**
 ```
-$ mkdir -p $HOME/.kube
-$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
+student@cp:~$ mkdir -p $HOME/.kube
+student@cp:~$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+student@cp:~$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
 **12) Calicoネットワークプラグインの設定ファイルをダウンロードします**
 ```
-$ wget https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/raw/master/Lab6/labfiles/calico.yaml
+student@cp:~$ wget https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
 
 
---2023-02-13 14:45:32--  https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/raw/master/Lab6/labfiles/calico.yaml
 Resolving gitlab.com (gitlab.com)... 172.65.251.78, 2606:4700:90:0:f22e:fbec:5bed:a9b9
 Connecting to gitlab.com (gitlab.com)|172.65.251.78|:443... connected.
 HTTP request sent, awaiting response... 200 OK
@@ -241,7 +240,7 @@ calico.yaml                      [==========================>] 229.67K  1.25MB/s
 
 **13) calicoをインストールします**
 ```
-$ kubectl apply -f calico.yaml
+student@cp:~$ kubectl apply -f calico.yaml
 
 configmap/calico-config created
 customresourcedefinition.apiextensions.k8s.io/bgpconfigurations.crd.projectcalico.org created
@@ -253,7 +252,7 @@ poddisruptionbudget.policy/calico-kube-controllers created
 
 **14) Podが1/1で起動している事を確認します。全て起動するまで数分待つかもしれません。**
 ```
-$ kubectl get pods --all-namespaces
+student@cp:~$ kubectl get pods --all-namespaces
 
 NAMESPACE     NAME                                      READY    STATUS      RESTARTS   AGE
 kube-system   calico-kube-controllers-5d995d45d6-g2qzw  1/1      Running     0          45s
@@ -269,7 +268,7 @@ kube-system   kube-scheduler-set99-master               1/1      Running     0  
 
 **15) NodeがReadyである事を確認します**
 ```
-$ kubectl get nodes
+student@cp:~$ kubectl get nodes
 
 NAME           STATUS   ROLES                  AGE    VERSION
 set99-master   Ready    control-plane,master   10m    v1.21.1
@@ -300,4 +299,6 @@ kubectl des<Tab> n<Tab><Tab>
 
 以上でマスターノードのセットアップが完了しました。  
 <br>
-[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab6/Lab6-2.md)
+[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab6/Lab6-2.md)  
+
+[Top]()
