@@ -129,14 +129,14 @@ This node has joined the cluster:
 Run 'kubectl get nodes' on the control-plane to see this node join the cluster.
 ```
 
-**10) rootユーザーから抜けます**
+**11) rootユーザーから抜けます**
 ```
 worker:~# exit
 
 logout
 ```
 
-**11) マスターノードに戻りクラスターノードが追加されてReadyになっている事を確認します。数分待つかもしれません。**
+**12) マスターノードに戻りクラスターノードが追加されてReadyになっている事を確認します。数分待つかもしれません。**
 ```
 master:~$ kubectl get nodes
 
@@ -145,7 +145,7 @@ set99-master   Ready    control-plane,master   35m    v1.26.1
 set99-worker   Ready    <none>                 75s    v1.26.1
 ```
 
-**12) この後の演習のためTaintを削除します**
+**13) この後の演習のためTaintを削除します**
 ```
 master:~$ kubectl describe node | grep -i taint
 
@@ -163,7 +163,7 @@ Taints:             <none>
 Taints:             <none>
 ```
 
-**13) セットアップは完了しました。動作確認しましょう。**
+**14) セットアップは完了しました。動作確認しましょう。**
 ```
 master:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay Hello!"
 master:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay -f elephant Hello!"
