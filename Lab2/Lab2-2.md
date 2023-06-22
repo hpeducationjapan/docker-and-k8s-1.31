@@ -52,7 +52,7 @@ centos_7.tgz  nginx.conf  test
 
 ```
 
-**5) web1へファイルをコピーします**
+**5) Testfileを作成してweb1へファイルをコピーします**
 ```
 $ touch testfile
 $ docker cp testfile web1:/
