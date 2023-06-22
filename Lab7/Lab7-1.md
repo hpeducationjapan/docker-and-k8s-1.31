@@ -181,7 +181,7 @@ nginx       1/1     Running   0          2m33s    app=web,env=prod
 nginx-cli   1/1     Running   0          4m52s    run=nginx-cli
 ```
 
-**14) Labelを使ってPodを表示してみます**
+**18) Labelを使ってPodを表示してみます**
 ```
 master:~$ kubectl get pods -l app=web
 
