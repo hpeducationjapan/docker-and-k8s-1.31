@@ -99,7 +99,7 @@ The following packages were automatically installed and are no longer required:
 
 **8) Kubernetes 用に新しいリポジトリを追加します。/etc/apt/sources.list.d/kubernetes.list を作成して1行追加します。**
 ```
-# vim /etc/apt/sources.list.d/kubernetes.list
+# vi /etc/apt/sources.list.d/kubernetes.list
 
 deb http://apt.kubernetes.io/ kubernetes-xenial main
 ```
