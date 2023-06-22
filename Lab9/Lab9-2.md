@@ -114,7 +114,7 @@ drwxr-xr-x 5 student student 4096 Nov 11 13:58 ..
 -rw-r--r-- 1 root    root       0 Nov 11 14:02 file
 ```
 
-このようにhostpathはPodが起動するノードのディレクトリーを使用するので注意が必要です。
+このようにhostpathはPodが起動するノードのdirectoryを使用するので注意が必要です。
 
 <br>
 <br>
