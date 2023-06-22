@@ -99,7 +99,7 @@ Namespace:    default
 ...
 ```
 
-**8) CLIでコンテナイメージをnginx:1.20.1に更新します**
+**9) CLIでコンテナイメージをnginx:1.20.1に更新します**
 ```
 master:~$ kubectl set image deployment frontend nginx=nginx:1.20.1
 
