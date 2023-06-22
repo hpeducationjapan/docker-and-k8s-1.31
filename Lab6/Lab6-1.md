@@ -271,7 +271,7 @@ kube-system   kube-scheduler-set99-master               1/1      Running     0  
 $ kubectl get nodes
 
 NAME           STATUS   ROLES                  AGE    VERSION
-set99-master   Ready    control-plane,master   10m    v1.21.1
+set99-master   Ready    control-plane,master   10m    v1.26.1
 ```
 
 **22) bashの自動補完機能を設定します**
