@@ -286,8 +286,10 @@ bash-completion set to manually installed.
 0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.
 ```
 
-**23) ログアウトしてログインし直します**
+**23) ログアウトしてログインし直します。その後以下を実行します。**
 ```
+$ exit
+
 $ source <(kubectl completion bash)
 $ echo "source <(kubectl completion bash)" >> $HOME/.bashrc
 
