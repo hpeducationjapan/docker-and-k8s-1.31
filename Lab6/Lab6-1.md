@@ -215,14 +215,14 @@ kubeadm join k8scp:6443 --token 46fq07.eaiu2i7dnh8aq4zw \
 logout
 ```
 
-**11) studentアカウントでクラスター管理ができるように設定を行います。これはログに含まれています。**
+**17) studentアカウントでクラスター管理ができるように設定を行います。これはログに含まれています。**
 ```
 $ mkdir -p $HOME/.kube
 $ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 $ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-**12) Calicoネットワークプラグインの設定ファイルをダウンロードします**
+**18) Calicoネットワークプラグインの設定ファイルをダウンロードします**
 ```
 $ wget https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
 
@@ -238,7 +238,7 @@ calico.yaml                      [==========================>] 229.67K  1.25MB/s
 2023-02-13 14:45:34 (1.25 MB/s) - ‘calico.yaml’ saved [235185/235185]
 ```
 
-**13) calicoをインストールします**
+**19) calicoをインストールします**
 ```
 $ kubectl apply -f calico.yaml
 
@@ -250,7 +250,7 @@ Warning: policy/v1beta1 PodDisruptionBudget is deprecated in v1.21+, unavailable
 poddisruptionbudget.policy/calico-kube-controllers created
 ```
 
-**14) Podが1/1で起動している事を確認します。全て起動するまで数分待つかもしれません。**
+**20) Podが1/1で起動している事を確認します。全て起動するまで数分待つかもしれません。**
 ```
 $ kubectl get pods --all-namespaces
 
@@ -266,7 +266,7 @@ kube-system   kube-proxy-qhcvb                          1/1      Running     0  
 kube-system   kube-scheduler-set99-master               1/1      Running     0          8m58s
 ```
 
-**15) NodeがReadyである事を確認します**
+**21) NodeがReadyである事を確認します**
 ```
 $ kubectl get nodes
 
@@ -274,7 +274,7 @@ NAME           STATUS   ROLES                  AGE    VERSION
 set99-master   Ready    control-plane,master   10m    v1.21.1
 ```
 
-**16) bashの自動補完機能を設定します**
+**22) bashの自動補完機能を設定します**
 ```
 $ sudo apt-get install bash-completion -y
 
@@ -286,7 +286,7 @@ bash-completion set to manually installed.
 0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.
 ```
 
-**17) ログアウトしてログインし直します**
+**23) ログアウトしてログインし直します**
 ```
 $ source <(kubectl completion bash)
 $ echo "source <(kubectl completion bash)" >> $HOME/.bashrc
