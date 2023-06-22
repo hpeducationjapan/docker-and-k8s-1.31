@@ -53,7 +53,7 @@ master:~$ kubectl delete pod nginx-hostpath
 pod "nginx-hostpath" deleted
 ```
 
-**7) 別端末でワーカーノードにログインしてディレクトリーを作成します**
+**7) 別端末でワーカーノードにログインしてdirectoryを作成します**
 ```
 worker:~$ mkdir data
 ```
