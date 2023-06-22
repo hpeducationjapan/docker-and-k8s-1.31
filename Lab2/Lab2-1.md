@@ -81,7 +81,7 @@ b415ed7554aa    ubuntu    "bash"                       2 minutes ago   Up 2 minu
 
 ```
 
-**7) CONTAINERIDでプロセスをgrepします**
+**7) CONTAINER IDでプロセスをgrepします**
 
 ```
 $ ps -ef | grep b415ed7554aa
