@@ -191,7 +191,7 @@ $ docker image build --progress=plain -t image:v3 .
 #3 DONE 0.0s
 
 #4 [1/1] COPY file* /
-#4 CACHED
+#4 DONE 0.0s
 
 #5 exporting to image
 #5 exporting layers done
