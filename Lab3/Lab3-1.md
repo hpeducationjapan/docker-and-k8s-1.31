@@ -149,7 +149,7 @@ $ docker image build --progress=plain -t image:v2 .
 #4 CACHED
 
 #5 [2/2] COPY file2 /
-#5 CACHED
+#5 DONE 0.0s
 
 #6 exporting to image
 #6 exporting layers done
