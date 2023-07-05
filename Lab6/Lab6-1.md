@@ -37,8 +37,7 @@ $ sudo -i
 
 ```
 
-**4) Kernel のネットワークを、必要なトラフィックを許可するように更新します。復帰文字の後もコマンドが続くことを示すため、シェ
-ルが大なり記号 (>) を付加することに注意して下さい。**
+**4) Kernel のネットワークを、必要なトラフィックを許可するように更新します。**
 ```
 # cat << EOF | tee /etc/sysctl.d/kubernetes.conf
 net.bridge.bridge-nf-call-iptables = 1
