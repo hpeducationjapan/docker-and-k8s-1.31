@@ -30,7 +30,7 @@ $ sudo -i
 # swapoff -a
 ```
 
-**3) モジュールが利用可能になるよう、ロードします。**
+**3) 必要なカーネルモジュールが利用可能になるよう、ロードします。**
 ```
 # modprobe overlay
 # modprobe br_netfilter
