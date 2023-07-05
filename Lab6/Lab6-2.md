@@ -6,7 +6,7 @@ worker:~$ sudo -i
 [sudo] password for student:
 ```
 
-**2) アップデートします**
+**2) OSをアップデートします**
 ```
 worker:~# apt-get update && apt-get upgrade -y
 ```
