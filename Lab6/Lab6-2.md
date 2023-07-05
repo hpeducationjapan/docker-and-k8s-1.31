@@ -152,10 +152,10 @@ master:~$ kubectl describe node | grep -i taint
 Taints:             node-role.kubernetes.io/master:NoSchedule
 Taints:             <none>
 
-master:~$ kubectl taint nodes --all node-role.kubernetes.io/master-
+master:~$ kubectl taint nodes --all node-role.kubernetes.io/control-plane:NoSchedule-
 
 node/set99-master untainted
-error: taint "node-role.kubernetes.io/master" not found
+error: taint "node-role.kubernetes.io/control-plane:NoSchedule" not found
 
 master:~$ kubectl describe node | grep -i taint
 
