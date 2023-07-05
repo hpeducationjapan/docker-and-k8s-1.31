@@ -65,7 +65,7 @@ kernel.kptr_restrict = 1
 
 **6) ソフトウェアのインストールに必要な鍵をインストールします**
 ```
-# sudo mkdir -p /etc/apt/keyrings
+# mkdir -p /etc/apt/keyrings
 
 # curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 
