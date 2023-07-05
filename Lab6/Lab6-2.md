@@ -13,25 +13,25 @@ worker:~# apt-get update && apt-get upgrade -y
 
 **3) コントロールプレーンノードと同様の手順で必要なソフトウェア及びcontainerdをインストールします。**
 ```
-worker:~# sudo apt install curl apt-transport-https vim git wget gnupg2 \
+worker:~# apt install curl apt-transport-https vim git wget gnupg2 \
 software-properties-common ca-certificates uidmap -y
 
-worker:~# sudo swapoff -a
+worker:~# swapoff -a
 
-worker:# sudo modprobe overlay
+worker:~# modprobe overlay
 
-worker:# sudo modprobe br_netfilter
+worker:~# modprobe br_netfilter
 
-worker:# cat << EOF | tee /etc/sysctl.d/kubernetes.conf
+worker:~# cat << EOF | tee /etc/sysctl.d/kubernetes.conf
 net.bridge.bridge-nf-call-ip6tables = 1
 net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
 EOF
 
 
-worker:# sudo sysctl --system
+worker:~# sysctl --system
 
-worker:~# sudo mkdir -p /etc/apt/keyrings
+worker:~# mkdir -p /etc/apt/keyrings
 
 worker:~# curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
 | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
