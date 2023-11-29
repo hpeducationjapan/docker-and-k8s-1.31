@@ -55,7 +55,7 @@ worker:~# systemctl restart containerd
 
 **4) Kubernetes 用に新しいリポジトリを追加します。/etc/apt/sources.list.d/kubernetes.list を作成して1行追加します。**
 ```
-worker:~# vm /etc/apt/sources.list.d/kubernetes.list
+worker:~# vi /etc/apt/sources.list.d/kubernetes.list
 ```
 [kubernetes.list](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab5/labfiles/kubernetes.list)
 
