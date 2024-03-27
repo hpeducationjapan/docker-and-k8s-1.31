@@ -13,7 +13,7 @@ $ cd httpd
 ```
 $ vi Dockerfile
 ```
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab3/labfiles/Dockerfile_5.yaml)
+[Dockerfile](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab3/labfiles/Dockerfile_5.yaml)
 <br>
 
 **3) イメージをビルドします**
@@ -54,5 +54,5 @@ $ docker container rm -f $(docker ps -aq)
 以上でこのラボは終了です。
 <br>
 <br>
-[Top](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26)
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)
 
