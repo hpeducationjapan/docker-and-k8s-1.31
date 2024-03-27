@@ -17,7 +17,7 @@
 ```
 master:~$ vi storage.yaml
 ```
-[storage.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab9/labfiles/storage.yaml)
+[storage.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab9/labfiles/storage.yaml)
 
 **2) Podを起動します**
 ```
@@ -93,7 +93,7 @@ root@two-containers:/usr/share/nginx/html# exit
 
 <br>
 <br>
-[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab9/Lab9-2.md)  
+[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab9/Lab9-2.md)  
   
-[Top](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26)  
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)  
 
