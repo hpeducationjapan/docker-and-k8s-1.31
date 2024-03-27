@@ -53,20 +53,24 @@ worker:~# systemctl restart containerd
 
 ```
 
-**4) Kubernetes 用に新しいリポジトリを追加します。/etc/apt/sources.list.d/kubernetes.list を作成して1行追加します。**
+**4) aptのパッケージ一覧を更新し、Kubernetesのaptリポジトリを利用するのに必要なパッケージをインストールします。**
 ```
-worker:~# vi /etc/apt/sources.list.d/kubernetes.list
-```
-[kubernetes.list](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab5/labfiles/kubernetes.list)
-
-**5) パッケージ用に GPG キーを追加します**
-```
-worker:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
-
-OK
+worker:~# apt-get install -y apt-transport-https ca-certificates curl gpg
 ```
 
-**6) 記述したリポジトリを更新します**
+**5) Kubernetesパッケージリポジトリーの公開署名キーをダウンロードします。**
+```
+worker:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.29/deb/Release.key | sudo gpg --dearmor \
+-o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+```
+**6) 6.	適切なKubernetes aptリポジトリを追加します**
+```
+ worker:~# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
+ https://pkgs.k8s.io/core:/stable:/v1.29/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+```
+**7) 記述したリポジトリを更新します**
 ```
 worker:~# apt-get update
 
@@ -80,9 +84,9 @@ Fetched 60.3 kB in 1s (41.7 kB/s)
 Reading package lists... Done
 ```
 
-**7) kubeadm, kubelet, kubectl ソフトウェアをインストールします。バージョン1.26.1を指定します。**
+**8) kubeadm, kubelet, kubectl ソフトウェアをインストールします**
 ```
-worker:~# apt-get install -y kubeadm=1.26.1-00 kubelet=1.26.1-00 kubectl=1.26.1-00
+worker:~# apt-get install -y kubelet kubeadm kubectl
 
 Reading package lists... Done
 Building dependency tree
@@ -90,7 +94,7 @@ Reading state information... Done
 ...
 ```
 
-**8) バージョンを固定します**
+**9) バージョンを固定します**
 ```
 worker:~#  apt-mark hold kubelet kubeadm kubectl
 
@@ -99,19 +103,20 @@ kubeadm set on hold.
 kubectl set on hold.
 ```
 
-**9) hostsファイルのsetXX-masterにk8scpエイリアスを追加します**
+**10) hostsファイルのsetXX-cpにk8scpエイリアスを追加します**
 ```
 worker:~# vi /etc/hosts
 
 例：  
-10.0.0.30       set99-master k8scp  
+10.0.0.30       set99-cp k8scp  
 10.0.0.71       set99-worker  
 ```
 
-**10) マスターノード設定時に表示されたJoinコマンドを実行します**
+**11) マスターノード設定時に表示されたJoinコマンドを実行します**
 ```
-worker:~# kubeadm join k8scp:6443 --token 46fq07.eaiu2i7dnh8aq4zw \
->         --discovery-token-ca-cert-hash sha256:a396a9d25724a67aae636bc55d83e9e11c337bbc6bce41ac950e6aa6bc0f845a
+worker:~#  kubeadm join k8scp:6443 --token cxup0p.34rm64ihjyphxshp \
+        --discovery-token-ca-cert-hash sha256:e34b162092f0d687da6c714885cbcf9d7592d68848a4782edf3a9555b4d44b09
+
 
 [preflight] Running pre-flight checks
         [WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the Docker cgroup driver. The recommended driver is "systemd". Please follow the guide at https://kubernetes.io/docs/setup/cri/
@@ -127,47 +132,48 @@ This node has joined the cluster:
 * The Kubelet was informed of the new secure connection details.
 
 Run 'kubectl get nodes' on the control-plane to see this node join the cluster.
+
 ```
 
-**11) rootユーザーから抜けます**
+**12) rootユーザーから抜けます**
 ```
 worker:~# exit
 
 logout
 ```
 
-**12) マスターノードに戻りクラスターノードが追加されてReadyになっている事を確認します。数分待つかもしれません。**
+**13) マスターノードに戻りクラスターノードが追加されてReadyになっている事を確認します。数分待つかもしれません。**
 ```
-master:~$ kubectl get nodes
+cp:~$ kubectl get nodes
 
 NAME           STATUS   ROLES                  AGE    VERSION
-set99-master   Ready    control-plane,master   35m    v1.26.1
-set99-worker   Ready    <none>                 75s    v1.26.1
+set99-cp   Ready    control-plane,cp           35m    v1.29.3
+set99-worker   Ready    <none>                 75s    v1.29.3
 ```
 
-**13) この後の演習のためTaintを削除します**
+**14) この後の演習のためTaintを削除します**
 ```
-master:~$ kubectl describe node | grep -i taint
+cp:~$ kubectl describe node | grep -i taint
 
-Taints:             node-role.kubernetes.io/master:NoSchedule
+Taints:             node-role.kubernetes.io/cp:NoSchedule
 Taints:             <none>
 
-master:~$ kubectl taint nodes --all node-role.kubernetes.io/control-plane:NoSchedule-
+cp:~$ kubectl taint nodes --all node-role.kubernetes.io/control-plane:NoSchedule-
 
-node/set99-master untainted
+node/set99-cp untainted
 error: taint "node-role.kubernetes.io/control-plane:NoSchedule" not found
 
-master:~$ kubectl describe node | grep -i taint
+cp:~$ kubectl describe node | grep -i taint
 
 Taints:             <none>
 Taints:             <none>
 ```
 
-**14) セットアップは完了しました。動作確認しましょう。**
+**15) セットアップは完了しました。動作確認しましょう。**
 ```
-master:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay Hello!"
-master:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay -f elephant Hello!"
-master:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay -f dragon-and-cow Hello!"
+cp:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay Hello!"
+cp:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay -f elephant Hello!"
+cp:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay -f dragon-and-cow Hello!"
 ```
 <br>
 <br>
@@ -175,4 +181,4 @@ master:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  
 
 <br>
 
-[Top](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26)
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)
