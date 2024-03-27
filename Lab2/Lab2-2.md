@@ -99,6 +99,6 @@ $ curl 172.17.0.2
 
 <br>
 <br>
-[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab2/Lab2-3.md)
+[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab2/Lab2-3.md)
 
-[Top](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26)
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)
