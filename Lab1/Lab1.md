@@ -71,11 +71,11 @@ https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee \
 # docker version
 
 Client: Docker Engine - Community
- Version:           24.0.2
- API version:       1.43
- Go version:        go1.20.4
- Git commit:        cb74dfc
- Built:             Thu May 25 21:52:22 2023
+ Version:           26.0.0
+ API version:       1.45
+ Go version:        go1.21.8
+ Git commit:        2ae903e
+ Built:             Wed Mar 20 15:17:51 2024
  OS/Arch:           linux/amd64
  Context:           default
 ....
@@ -138,7 +138,7 @@ $ docker run --rm chuanwen/cowsay
 以上でこのタスクは終了です。
 
 <br>
-[Top](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26)
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)
 
 
 
