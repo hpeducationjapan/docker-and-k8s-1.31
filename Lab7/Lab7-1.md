@@ -18,7 +18,7 @@
 ```
 master:~$ vi pod.yaml
 ```
-[pod.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab7/labfiles/pod.yaml)
+[pod.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab7/labfiles/pod.yaml)
 
 **2) Podを作成します**
 ```
@@ -155,7 +155,7 @@ pod "nginx" deleted
 ```
 master:~$ vi pod.yaml
 ```
-[pod.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab7/labfiles/pod-2.yaml)
+[pod.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab7/labfiles/pod-2.yaml)
 
 **15) Podを作成します**
 ```
@@ -220,4 +220,4 @@ pod "nginx-cli" deleted
 <br>
 
 
-[Top](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26)
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)
