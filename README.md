@@ -9,15 +9,15 @@ https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/
 ## Lab2-Task1 コンテナとイメージの操作
 
 
-https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab1/Lab2-1.md?ref_type=heads
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab2/Lab2-1.md?ref_type=heads
 
 ## Lab2-Task2 既存のコンテナに接続する
 
-https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab1/Lab2-2.md?ref_type=heads
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab2/Lab2-2.md?ref_type=heads
 
 ## Lab2-Task3 イメージを操作する
 
-https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab1/Lab2-3.md?ref_type=heads
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab2/Lab2-3.md?ref_type=heads
 
 <br>  
 
@@ -61,57 +61,61 @@ https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/
 ---
 ## Lab6-Task1 Kubernetes Cluster Master Node Setup
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab6/Lab6-1.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab6/Lab6-1.md?ref_type=heads
 
 ## Lab6-Task1 Kubernetes Cluster Worker Node Setup
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab6/Lab6-2.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab6/Lab6-2.md?ref_type=heads
 
 <br>  
 
 ---
 ## Lab7-Task1 Podの作成とLabel設定
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab7/Lab7-1.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab7/Lab7-1.md?ref_type=heads
 
 <br>  
 
 ---
 ## Lab8-Task1 ReplicaSet
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab8/Lab8-1.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab8/Lab8-1.md?ref_type=heads
 
 ## Lab8-Task2 Deployment
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab8/Lab8-2.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab8/Lab8-2.md?ref_type=heads
 
-## Lab8-Task2 DaemonSet
+## Lab8-Task3 DaemonSet
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab8/Lab8-3.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab8/Lab8-3.md?ref_type=heads
 
 <br>  
 
 ---
 ## Lab9-Task1 emptyDirを使ったPod内コンテナのファイル共有
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab9/Lab9-1.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab9/Lab9-1.md?ref_type=heads
 
 ## Lab9-Task2 hostpathを使う
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab9/Lab9-2.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab9/Lab9-2.md?ref_type=heads
 
 <br>  
 
 ---
 ## Lab10-Task1 Serviceを作成する
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab10/Lab10-1.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab10/Lab10-1.md?ref_type=heads
+
 
 <br>  
 
 ---
 ## Lab11-Task1 Sock Shop Demo
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab11/Lab11-1.md
+
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab11/Lab11-1.md?ref_type=heads
+
+
 
 
 ---
