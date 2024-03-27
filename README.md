@@ -1,58 +1,60 @@
 ## Lab1 Docker Install
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab1/Lab1.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab1/Lab1.md?ref_type=heads
+
 
 <br>  
 
 ---
 ## Lab2-Task1 コンテナとイメージの操作
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab2/Lab2-1.md
+
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab1/Lab2-1.md?ref_type=heads
 
 ## Lab2-Task2 既存のコンテナに接続する
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab2/Lab2-2.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab1/Lab2-2.md?ref_type=heads
 
 ## Lab2-Task3 イメージを操作する
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab2/Lab2-3.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab1/Lab2-3.md?ref_type=heads
 
 <br>  
 
 ---
 ## Lab3-Task1 Dockerfileを使ったイメージビルドとレイヤー、キャッシュの確認
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab3/Lab3-1.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab3/Lab3-1.md?ref_type=heads
 
 ## Lab3-Task2 Dockerfileを使う
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab3/Lab3-2.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab3/Lab3-2.md?ref_type=heads
 
 ## Lab3-Task3 httpdを起動する
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab3/Lab3-3.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab3/Lab3-3.md?ref_type=heads
 
 <br>  
 
 ---
 ## Lab4-Task1 名前付きボリュームの作成
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab4/Lab4-1.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab4/Lab4-1.md?ref_type=heads
 
 ## Lab4-Task2 匿名ボリューム、名前付きボリューム、外部ボリューム
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab4/Lab4-2.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab4/Lab4-2.md?ref_type=heads
 
 <br>  
 
 ---
 ## Lab5-Task1 Private Networkの管理
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab5/Lab5-1.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab5/Lab5-1.md?ref_type=heads
 
 ## Lab5-Task2 ポートを開放する
 
-https://https://gitlab.com/-/ide/project/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab5/Lab5-2.md
+https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab5/Lab5-2.md?ref_type=heads
 
 <br>  
 
