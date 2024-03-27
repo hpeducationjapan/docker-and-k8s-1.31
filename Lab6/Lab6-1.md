@@ -9,14 +9,14 @@
 
 **Notices:**
 
-•	Master NodeはDocker Labで使っていたVMなのでDocker Install済みです。  
+•	cp NodeはDocker Labで使っていたVMなのでDocker Install済みです。  
 •	Worker NodeはDocker Installから実施します。  
 
   
 <br>
 <br>
 
-## Task1<br>Kubernetes Cluster Master Node Setup  
+## Task1<br>Kubernetes Cluster cp Node Setup  
 
 **1) rootにスイッチします**
 ```
@@ -88,24 +88,27 @@ $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev
 ```
 
 
-**8) Kubernetes 用に新しいリポジトリを追加します。/etc/apt/sources.list.d/kubernetes.list を作成して1行追加します。**
+**8) aptのパッケージ一覧を更新し、Kubernetesのaptリポジトリを利用するのに必要なパッケージをインストールします。**
 ```
-# vi /etc/apt/sources.list.d/kubernetes.list
-
-deb http://apt.kubernetes.io/ kubernetes-xenial main
+# apt-get install -y apt-transport-https ca-certificates curl gpg
 ```
-[kubernetes.list](https://gitlab.com/hpe-education-japan/docker_and_kubernetes/-/blob/master/Lab5/labfiles/kubernetes.list)
 
-
-**9) パッケージ用に GPG キーを追加します**
+**9) Kubernetesパッケージリポジトリーの公開署名キーをダウンロードします。**
 ```
-# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
+# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.29/deb/Release.key | sudo gpg --dearmor \
+-o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
-OK
 
 ```
 
-**10) 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
+**10) 適切なKubernetes aptリポジトリを追加します。このリポジトリは、Kubernetes 1.29用のパッケージのみであることに注意してください。**
+```
+# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
+ https://pkgs.k8s.io/core:/stable:/v1.29/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+```
+
+**11) 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
 ```
 # apt-get update
 
@@ -120,9 +123,9 @@ Reading package lists... Done
 
 ```
 
-**11) kubeadm, kubelet, kubectl ソフトウェアをインストールします。頻繁にリリースされているので、コマンドラインでイコールサイン (=) とバージョン情報を省けば、最新のリリースをインストールできます。ここではバージョン1.26.1を指定します。**
+**12) kubeadm, kubelet, kubectl ソフトウェアをインストールします。頻繁にリリースされているので、コマンドラインでイコールサイン (=) とバージョン情報を省けば、最新のリリースをインストールできます。ここではバージョン1.26.1を指定します。**
 ```
-# apt-get install -y kubeadm=1.26.1-00 kubelet=1.26.1-00 kubectl=1.26.1-00
+# apt-get install -y kubelet kubeadm kubectl
 
 Reading package lists... Done
 Building dependency tree
@@ -130,7 +133,7 @@ Reading state information... Done
 ...
 ```
 
-**12) バージョンを固定します**
+**13) バージョンを固定します**
 ```
 # apt-mark hold kubelet kubeadm kubectl
 
@@ -139,31 +142,31 @@ kubeadm set on hold.
 kubectl set on hold.
 ```
 
-**13) 7hostsファイルのsetXX-masterにk8scpエイリアスを追加します**
+**14) 7hostsファイルのsetXX-cpにk8scpエイリアスを追加します**
 ```
 # vi /etc/hosts
 
 例：
-10.0.0.30       set99-master k8scp
+10.0.0.30       set99-cp k8scp
 ```
 
-**14) kubaadm-config.yamlを作成します。kubernetesVersionはインストールしたkubeadmのバージョンと同じにします。**
+**15) kubaadm-config.yamlを作成します。kubernetesVersionはインストールしたkubeadmのバージョンと同じにします。**
 ```
 # vi kubeadm-config.yaml
 ```
-[kubaadm-config.yaml](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab6/labfiles/kubaadm-config.yaml)
+[kubaadm-config.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/cp/Lab6/labfiles/kubaadm-config.yaml)
 
-**15) Clusterを構成します。ログを保存するためteeを利用します。**
+**16) Clusterを構成します。ログを保存するためteeを利用します。**
 ```
 # kubeadm init --config=kubeadm-config.yaml --upload-certs | tee kubeadm-init.out
 
-[init] Using Kubernetes version: v1.26.1
+[init] Using Kubernetes version: v1.29.1
 [preflight] Running pre-flight checks
-        [WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the Docker cgroup driver. The recommended driver is "systemd". Please follow the guide at https://kubernetes.io/docs/setup/cri/
 [preflight] Pulling images required for setting up a Kubernetes cluster
 [preflight] This might take a minute or two, depending on the speed of your internet connection
 [preflight] You can also perform this action in beforehand using 'kubeadm config images pull'
-[certs] Using certificateDir folder "/etc/kubernetes/pki"
+W0327 11:03:01.787934   45481 checks.go:835] detected that the sandbox image "registry.k8s.io/pause:3.6" 
+<省略>
 
 Your Kubernetes control-plane has initialized successfully!
 
@@ -183,37 +186,38 @@ Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
 
 You can now join any number of the control-plane node running the following command on each as root:
 
-  kubeadm join k8scp:6443 --token 46fq07.eaiu2i7dnh8aq4zw \
-        --discovery-token-ca-cert-hash sha256:a396a9d25724a67aae636bc55d83e9e11c337bbc6bce41ac950e6aa6bc0f845a \
-        --control-plane --certificate-key 8b384f7e5ff1df7212afa31c9114992c995c24ca64e7575fbf8639e97f4da106
+  kubeadm join k8scp:6443 --token cxup0p.34rm64ihjyphxshp \
+        --discovery-token-ca-cert-hash sha256:e34b162092f0d687da6c714885cbcf9d7592d68848a4782edf3a9555b4d44b09 \
+        --control-plane --certificate-key 79e68b2a4cdbeb639cf1d9a2af8f076cf4d1263c246b7dc37e3dc49b116298cd
 
 Please note that the certificate-key gives access to cluster sensitive data, keep it secret!
 As a safeguard, uploaded-certs will be deleted in two hours; If necessary, you can use
-kubeadm init phase upload-certs --upload-certs to reload certs afterward.
+"kubeadm init phase upload-certs --upload-certs" to reload certs afterward.
 
 Then you can join any number of worker nodes by running the following on each as root:
 
-kubeadm join k8scp:6443 --token 46fq07.eaiu2i7dnh8aq4zw \
-        --discovery-token-ca-cert-hash sha256:a396a9d25724a67aae636bc55d83e9e11c337bbc6bce41ac950e6aa6bc0f845a
+kubeadm join k8scp:6443 --token cxup0p.34rm64ihjyphxshp \
+        --discovery-token-ca-cert-hash sha256:e34b162092f0d687da6c714885cbcf9d7592d68848a4782edf3a9555b4d44b09
+
 ```
 この後実施するコマンドが表示されています。また、最後に表示されるJoinコマンドをメモしておいてください。ワーカーノードの追加で使用します。
 <br>
 
-**16) rootユーザーから抜けます**
+**17) rootユーザーから抜けます**
 ```
 # exit
 
 logout
 ```
 
-**17) studentアカウントでクラスター管理ができるように設定を行います。これはログに含まれています。**
+**18) studentアカウントでクラスター管理ができるように設定を行います。これはログに含まれています。**
 ```
 $ mkdir -p $HOME/.kube
 $ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 $ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-**18) Calicoネットワークプラグインの設定ファイルをダウンロードします**
+**19) Calicoネットワークプラグインの設定ファイルをダウンロードします**
 ```
 $ wget https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
 
@@ -229,7 +233,7 @@ calico.yaml                      [==========================>] 229.67K  1.25MB/s
 2023-02-13 14:45:34 (1.25 MB/s) - ‘calico.yaml’ saved [235185/235185]
 ```
 
-**19) calicoをインストールします**
+**20) calicoをインストールします**
 ```
 $ kubectl apply -f calico.yaml
 
@@ -241,7 +245,7 @@ Warning: policy/v1beta1 PodDisruptionBudget is deprecated in v1.21+, unavailable
 poddisruptionbudget.policy/calico-kube-controllers created
 ```
 
-**20) Podが1/1で起動している事を確認します。全て起動するまで数分待つかもしれません。**
+**21) Podが1/1で起動している事を確認します。全て起動するまで数分待つかもしれません。**
 ```
 $ kubectl get pods --all-namespaces
 
@@ -250,22 +254,22 @@ kube-system   calico-kube-controllers-5d995d45d6-g2qzw  1/1      Running     0  
 kube-system   calico-node-8rhbc                         1/1      Running     0          45s
 kube-system   coredns-558bd4d5db-llmt5                  1/1      Running     0          8m44s
 kube-system   coredns-558bd4d5db-p8dck                  1/1      Running     0          8m44s
-kube-system   etcd-set99-master                         1/1      Running     0          8m58s
-kube-system   kube-apiserver-set99-master               1/1      Running     0          8m58s
-kube-system   kube-controller-manager-set99-master      1/1      Running     0          8m58s
+kube-system   etcd-set99-cp                         1/1      Running     0          8m58s
+kube-system   kube-apiserver-set99-cp               1/1      Running     0          8m58s
+kube-system   kube-controller-manager-set99-cp      1/1      Running     0          8m58s
 kube-system   kube-proxy-qhcvb                          1/1      Running     0          8m44s
-kube-system   kube-scheduler-set99-master               1/1      Running     0          8m58s
+kube-system   kube-scheduler-set99-cp               1/1      Running     0          8m58s
 ```
 
-**21) NodeがReadyである事を確認します**
+**22) NodeがReadyである事を確認します**
 ```
 $ kubectl get nodes
 
 NAME           STATUS   ROLES                  AGE    VERSION
-set99-master   Ready    control-plane,master   10m    v1.26.1
+set99-cp   Ready    control-plane,cp   10m    v1.29.3
 ```
 
-**22) bashの自動補完機能を設定します**
+**23) bashの自動補完機能を設定します**
 ```
 $ sudo apt-get install bash-completion -y
 
@@ -277,7 +281,7 @@ bash-completion set to manually installed.
 0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.
 ```
 
-**23) ログアウトしてログインし直します。その後以下を実行します。**
+**24) ログアウトしてログインし直します。その後以下を実行します。**
 ```
 $ exit
 
@@ -292,8 +296,8 @@ kubectl des<Tab> n<Tab><Tab>
 
 以上でマスターノードのセットアップが完了しました。  
 <br>
-[Next](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26/-/blob/master/Lab6/Lab6-2.md)  
+[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab6/Lab6-2.md)  
 
-[Top](https://gitlab.com/hpe-education-japan/docker_and_kubernetes_1.26)  
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)  
 
 
