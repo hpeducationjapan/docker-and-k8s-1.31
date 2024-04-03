@@ -46,19 +46,14 @@ Status: Downloaded newer image for ubuntu:latest
 ```
 root@b415ed7554aa:/# cat /etc/os-release
 
+PRETTY_NAME="Ubuntu 22.04.4 LTS"
 NAME="Ubuntu"
-VERSION="20.04.3 LTS (Focal Fossa)"
+VERSION_ID="22.04"
+VERSION="22.04.4 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
 ID=ubuntu
-ID_LIKE=debian
-PRETTY_NAME="Ubuntu 20.04.3 LTS"
-VERSION_ID="20.04"
-HOME_URL="https://www.ubuntu.com/"
-SUPPORT_URL="https://help.ubuntu.com/"
-BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
-PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
-VERSION_CODENAME=focal
-UBUNTU_CODENAME=focal
-
+ID_LIKE=debian…
+...
 ```
 **5) プロセスを確認します。PID=1がbashだと確認できます。**
 
@@ -90,7 +85,7 @@ root        3028       1  0 06:34 ?        00:00:00 /usr/bin/containerd-shim-run
 student     3095    1323  0 06:37 pts/0    00:00:00 grep --color=auto b415ed7554aa
 
 ```
-containerd-shimが確認できます。更にshimのPIDで検索します。bashが確認できます。  
+containerd-shim-runc-v2が確認できます。更にそのPIDで検索します。子プロセスでbashが確認できます。  
 ```
 $ ps -ef | grep 302
 
