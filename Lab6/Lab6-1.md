@@ -297,7 +297,7 @@ kubectl des<Tab> n<Tab><Tab>
 <br>
 <br>
 
-以上でマスターノードのセットアップが完了しました。  
+以上でコントロールプレーンノードのセットアップが完了しました。  
 <br>
 [Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab6/Lab6-2.md)  
 
