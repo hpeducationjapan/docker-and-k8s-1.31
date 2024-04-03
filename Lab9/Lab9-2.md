@@ -1,6 +1,6 @@
 ## Task2<br>hostpathを使う  
 
-**1) Hostpathで使用するdirectoryを作成します**
+**1) hostpathで使用するdirectoryを作成します**
 ```
 cp:~$ mkdir data
 ```
