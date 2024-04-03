@@ -147,7 +147,7 @@ logout
 cp:~$ kubectl get nodes
 
 NAME           STATUS   ROLES                  AGE    VERSION
-set99-cp   Ready    control-plane,cp           35m    v1.29.3
+set99-cp       Ready    control-plane,cp       35m    v1.29.3
 set99-worker   Ready    <none>                 75s    v1.29.3
 ```
 
