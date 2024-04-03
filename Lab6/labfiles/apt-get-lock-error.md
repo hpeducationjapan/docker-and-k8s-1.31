@@ -1,6 +1,4 @@
-**apt-get でエラーが出た場合**
-
-apt-get updateで以下のエラーが出た場合  
+**apt-get updateで以下のエラーが出た場合**
 
 E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 40080 (unattended-upgr)  
 N: Be aware that removing the lock file is not a solution and may break your system.  
