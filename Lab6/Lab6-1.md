@@ -123,6 +123,7 @@ Reading package lists... Done
 
 ```
 
+
 **12) kubeadm, kubelet, kubectl ソフトウェアをインストールします。頻繁にリリースされているので、コマンドラインでイコールサイン (=) とバージョン情報を省けば、最新のリリースをインストールできます。ここではバージョン1.26.1を指定します。**
 ```
 # apt-get install -y kubelet kubeadm kubectl
