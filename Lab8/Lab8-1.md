@@ -125,7 +125,7 @@ metadata:
     version: "2"
 ```
 
-**9) Podの状態を確認します **
+**9) Podの状態を確認します**
 ```
 master:~$ kubectl get pods
 
