@@ -16,20 +16,20 @@
 
 **1) nginxを動かすPodマニフェストを作成します**
 ```
-master:~$ vi pod.yaml
+cp:~$ vi pod.yaml
 ```
 [pod.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab7/labfiles/pod.yaml)
 
 **2) Podを作成します**
 ```
-master:~$ kubectl apply -f pod.yaml
+cp:~$ kubectl apply -f pod.yaml
 
 pod/nginx created
 ```
 
 **3) Podのステータスを確認します**
 ```
-master:~$ kubectl get pods
+cp:~$ kubectl get pods
 
 NAME    READY   STATUS    RESTARTS   AGE
 nginx   1/1     Running   0          11s
@@ -37,7 +37,7 @@ nginx   1/1     Running   0          11s
 
 **4) Podの動いているノードやIPアドレスを表示してみます**
 ```
-master:~$ kubectl get pods -o wide
+cp:~$ kubectl get pods -o wide
 
 NAME    READY   STATUS    RESTARTS   AGE   IP                NODE           MOMINATED  NODE   READINESS GATES
 nginx   1/1     Running   0          11m   192.168.215.141   set99-worker   <none>            <none>
@@ -45,7 +45,7 @@ nginx   1/1     Running   0          11m   192.168.215.141   set99-worker   <non
 
 **5) Podの詳細情報を確認します**
 ```
-master:~$ kubectl describe pod nginx
+cp:~$ kubectl describe pod nginx
 
 Name:         nginx
 Namespace:    default
@@ -73,7 +73,7 @@ Containers:
 
 **6) PodのIPアドレスにアクセスしてnginxの動作を確認します**
 ```
-master:~$ curl http://192.168.215.141:80
+cp:~$ curl http://192.168.215.141:80
 
 <!DOCTYPE html>
 <html>
@@ -86,21 +86,21 @@ master:~$ curl http://192.168.215.141:80
 
 **7) Podのログを表示します**
 ```
-master:~$ kubectl logs nginx
+cp:~$ kubectl logs nginx
 
 192.168.108.0 - - [09/Nov/2021:07:18:34 +0000] "GET / HTTP/1.1" 200 612 "-" "curl/7.68.0" "-"
 ```
 
 **8) 同じnginx PodをCLIで作成してみます**
 ```
-master:~$ kubectl run nginx-cli --image=nginx
+cp:~$ kubectl run nginx-cli --image=nginx
 
 pod/nginx-cli created
 ```
 
 **9) Podのステータスを確認します**
 ```
-master:~$ kubectl get pods
+cp:~$ kubectl get pods
 
 NAME        READY   STATUS    RESTARTS   AGE
 nginx       1/1     Running   0          16m
@@ -109,7 +109,7 @@ nginx-cli   1/1     Running   0          13s
 
 **10) Podのアドレスを確認します**
 ```
-master:~$ kubectl get pods -o wide
+cp:~$ kubectl get pods -o wide
 
 NAME        READY   STATUS    RESTARTS   AGE   IP                NODE           NOMINATED NODE   READINESS GATES
 nginx       1/1     Running   0          16m   192.168.215.141   set99-worker   <none>           <none>
@@ -118,7 +118,7 @@ nginx-cli   1/1     Running   0          22s   192.168.215.142   set99-worker   
 
 **11) CLIで作成したPodのnginxに接続してみます**
 ```
-master:~$ curl http://192.168.215.142:80
+cp:~$ curl http://192.168.215.142:80
 
 <!DOCTYPE html>
 <html>
@@ -131,7 +131,7 @@ master:~$ curl http://192.168.215.142:80
 
 **12) CLIで作成したPodのログを表示します**
 ```
-master:~$ kubectl logs nginx-cli
+cp:~$ kubectl logs nginx-cli
 
 /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
 /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
@@ -146,26 +146,26 @@ master:~$ kubectl logs nginx-cli
 
 **13) nginx Podを削除します**
 ```
-master:~$ kubectl delete pod nginx
+cp:~$ kubectl delete pod nginx
 
 pod "nginx" deleted
 ```
 
 **14) Labelを追加してみます。podのマニフェストを更新します。**
 ```
-master:~$ vi pod.yaml
+cp:~$ vi pod.yaml
 ```
 [pod.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab7/labfiles/pod-2.yaml)
 
 **15) Podを作成します**
 ```
-master:~$ kubectl apply -f pod.yaml
+cp:~$ kubectl apply -f pod.yaml
 
 pod/nginx created
 ```
 **16) Podを確認します**
 ```
-master:~$ kubectl get pods -o wide
+cp:~$ kubectl get pods -o wide
 
 NAME        READY   STATUS    RESTARTS   AGE     IP                NODE           NOMINATED NODE   READINESS GATES
 nginx       1/1     Running   0          8s      192.168.215.145   set99-worker   <none>           <none>
@@ -174,7 +174,7 @@ nginx-cli   1/1     Running   0          2m27s   192.168.215.144   set99-worker 
 
 **17) Labelを確認します。設定していないnginx-cliにもデフォルトのLabelが設定されています。**
 ```
-master:~$ kubectl get pods --show-labels
+cp:~$ kubectl get pods --show-labels
 
 NAME        READY   STATUS    RESTARTS   AGE      LABELS
 nginx       1/1     Running   0          2m33s    app=web,env=prod
@@ -183,7 +183,7 @@ nginx-cli   1/1     Running   0          4m52s    run=nginx-cli
 
 **18) Labelを使ってPodを表示してみます**
 ```
-master:~$ kubectl get pods -l app=web
+cp:~$ kubectl get pods -l app=web
 
 NAME    READY   STATUS    RESTARTS   AGE
 nginx   1/1     Running   0          4m8s
@@ -191,14 +191,14 @@ nginx   1/1     Running   0          4m8s
 ```
 **19) nginx-cli Podに手動でLabelを設定します**
 ```
-master:~$ kubectl label pods nginx-cli app=web
+cp:~$ kubectl label pods nginx-cli app=web
 
 pod/nginx-cli labeled
 ```
 
 **20) Labelを確認します**
 ```
-master:~$ kubectl get pods -l app=web
+cp:~$ kubectl get pods -l app=web
 
 NAME        READY   STATUS    RESTARTS   AGE
 nginx       1/1     Running   0          6m26s
@@ -207,7 +207,7 @@ nginx-cli   1/1     Running   0          8m45s
 
 **21) Podを削除します**
 ```
-master:~$ kubectl delete pod nginx nginx-cli
+cp:~$ kubectl delete pod nginx nginx-cli
 
 pod "nginx" deleted
 pod "nginx-cli" deleted
