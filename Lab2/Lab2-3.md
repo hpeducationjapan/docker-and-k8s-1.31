@@ -23,13 +23,12 @@ Deleted: sha256:9f54eef412758095c8079ac465d494a2872e02e90bf1fb5f12a1641c0d1bb78b
 ```
 $ docker search library
 
-NAME        DESCRIPTION                                        STARS     OFFICIAL   AUTOMATED
-nginx       Official build of Nginx.                           15666     [OK]
-ubuntu      Ubuntu is a Debian-based Linux operating sys…      12978     [OK]
-mysql       MySQL is a widely used, open-source relation…      11556     [OK]
-node        Node.js is a JavaScript-based platform for s…      10650     [OK]
-redis       Redis is an open source key-value store that…      10055     [OK]
-postgres    The PostgreSQL object-relational database sy…      10016     [OK]
+NAME                                              DESCRIPTION                                     STARS     OFFICIAL
+rancher/library-traefik                                                                           3
+rancher/library-busybox                                                                           0
+rancher/library-nginx                                                                             0
+ponylang/library-documentation-action-v2                                                          0
+ponylang/library-documentation-action                                                             0
 ...
 ```
 
@@ -37,12 +36,15 @@ postgres    The PostgreSQL object-relational database sy…      10016     [OK]
 ```
 $ docker search ssh
 
-NAME                 DESCRIPTION                                       STARS     OFFICIAL   AUTOMATED
-panubo/sshd          Minimal Alpine Linux Docker container with s…     61        [OK]
-jenkinsci/ssh-slave  A Jenkins SSH Slave docker image                  44        [OK]
-kroniak/ssh-client   Little docker image based on alpine with ssh…     38        [OK]
-jenkins/ssh-slave    A Jenkins slave using SSH to establish conne…     37        [OK]
-vieux/sshfs          sshfs docker volume plugin                        29
+NAME                         DESCRIPTION                                     STARS     OFFICIAL
+circleci/sshd                Created and managed by https://github.com/ci…   4
+rancher/ssh-host-container                                                   1
+jenkins/ssh-agent            Docker image for Jenkins agents connected ov…   52
+atlassian/ssh-ubuntu                                                         5
+jenkins/ssh-slave            A Jenkins slave using SSH to establish conne…   39
+linuxkit/sshd                LinuxKit sshd package                           10
+docksal/ssh-agent            SSH agent service image for Docksal - http:/…   3
+....
 ```
 参考：ImageのTagまで表示したい時は以下のようなcurlコマンドで取得できます。  
 ```
