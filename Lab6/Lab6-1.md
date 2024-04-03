@@ -124,7 +124,9 @@ Reading package lists... Done
 ```
 [apt-get updateでエラーが出た場合](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab6/labfiles/apt-get-lock-error.md?ref_type=heads)
 
-**12) kubeadm, kubelet, kubectl ソフトウェアをインストールします。頻繁にリリースされているので、コマンドラインでイコールサイン (=) とバージョン情報を省けば、最新のリリースをインストールできます。ここではバージョン1.26.1を指定します。**
+<br>
+
+**12) kubeadm, kubelet, kubectl ソフトウェアをインストールします。**
 ```
 # apt-get install -y kubelet kubeadm kubectl
 
