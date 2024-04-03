@@ -15,25 +15,25 @@
 
 **1) emptyDirを共有するPodのマニフェストを作成します。redisコンテナでは/data/redis, nginxコンテナでは/usr/share/nginx/htmlにマウントします。**
 ```
-master:~$ vi storage.yaml
+cp:~$ vi storage.yaml
 ```
 [storage.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab9/labfiles/storage.yaml)
 
 **2) Podを起動します**
 ```
-master:~$ kubectl apply -f storage.yaml
+cp:~$ kubectl apply -f storage.yaml
 
 pod/two-containers created
 ```
 
 **3) Podを確認します**
 ```
-master:~$ kubectl get pods
+cp:~$ kubectl get pods
 
 NAME                  READY   STATUS    RESTARTS   AGE
 two-containers        2/2     Running   0          4m29s
 
-master:~$ kubectl describe pod two-containers
+cp:~$ kubectl describe pod two-containers
 
 Name:         two-containers
 Namespace:    default
@@ -43,7 +43,7 @@ Priority:     0
 
 **4) redisコンテナでシェルを実行します**
 ```
-master:~$ kubectl exec -it two-containers -c redis -- /bin/bash
+cp:~$ kubectl exec -it two-containers -c redis -- /bin/bash
 
 root@two-containers:/data#
 ```
@@ -68,7 +68,7 @@ exit
 
 **7) nginxコンテナでシェルを実行します**
 ```
-master:~$ kubectl exec -it two-containers -c nginx -- /bin/bash
+cp:~$ kubectl exec -it two-containers -c nginx -- /bin/bash
 
 root@two-containers:/#
 ```

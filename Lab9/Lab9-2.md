@@ -2,25 +2,25 @@
 
 **1) Hostpathで使用するdirectoryを作成します**
 ```
-master:~$ mkdir data
+cp:~$ mkdir data
 ```
 
 **2) hostpathを使用するマニフェストを作成します**
 ```
-master:~$ vi hostpath.yaml
+cp:~$ vi hostpath.yaml
 ```
 [hostpath.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab9/labfiles/hostpath.yaml)
 
 **3) Podを作成します**
 ```
-master:~$ kubectl apply -f hostpath.yaml
+cp:~$ kubectl apply -f hostpath.yaml
 
 pod/nginx-hostpath created
 ```
 
 **4) Podのステータスを確認します**
 ```
-master:~$ kubectl get pods
+cp:~$ kubectl get pods
 
 NAME                        READY   STATUS              RESTARTS   AGE
 nginx-hostpath              0/1     ContainerCreating   0          3s
@@ -28,7 +28,7 @@ nginx-hostpath              0/1     ContainerCreating   0          3s
 
 **5) ContainerCreatingのままのようです。Podの詳細を見てみます。**
 ```
-master:~$ kubectl describe pod nginx-hostpath
+cp:~$ kubectl describe pod nginx-hostpath
 
 Name:         nginx-hostpath
 Namespace:    default
@@ -48,7 +48,7 @@ Podがワーカーノードで作成されている事がわかります。direc
 
 **6) いったん作成中のPodを削除します**
 ```
-master:~$ kubectl delete pod nginx-hostpath
+cp:~$ kubectl delete pod nginx-hostpath
 
 pod "nginx-hostpath" deleted
 ```
@@ -60,14 +60,14 @@ worker:~$ mkdir data
 
 **8) マスターノードに戻り再度Podを作成します**
 ```
-master:~$ kubectl apply -f hostpath.yaml
+cp:~$ kubectl apply -f hostpath.yaml
 
 pod/nginx-hostpath created
 ```
 
 **1) 今度はRunningになりました**
 ```
-master:~$ kubectl get pods
+cp:~$ kubectl get pods
 
 NAME                        READY   STATUS    RESTARTS   AGE
 nginx-hostpath              1/1     Running   0          91s
@@ -75,7 +75,7 @@ nginx-hostpath              1/1     Running   0          91s
 
 **10) nginx-hostpath Podに接続してmount情報を確認します**
 ```
-master:~$ kubectl exec -it nginx-hostpath -- /bin/bash
+cp:~$ kubectl exec -it nginx-hostpath -- /bin/bash
 
 root@nginx-hostpath:/# df
 
