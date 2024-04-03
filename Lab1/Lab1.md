@@ -130,7 +130,6 @@ Hello from Docker!
 **8) 更にdockerコマンドを確認してみましょう**
 
 ```
-$ docker run --rm docker/whalesay cowsay boo
 $ docker run --rm chuanwen/cowsay
 ```
 
