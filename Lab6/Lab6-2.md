@@ -64,10 +64,9 @@ worker:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.29/deb/Release.key | s
 -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
 ```
-**6) 6.	適切なKubernetes aptリポジトリを追加します**
+**6) 適切なKubernetes aptリポジトリを追加します**
 ```
- worker:~# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
- https://pkgs.k8s.io/core:/stable:/v1.29/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+ worker:~# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.29/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 ```
 **7) 記述したリポジトリを更新します**
