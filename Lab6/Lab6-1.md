@@ -156,7 +156,7 @@ kubectl set on hold.
 ```
 # vi kubeadm-config.yaml
 ```
-[kubaadm-config.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/cp/Lab6/labfiles/kubaadm-config.yaml)
+[kubaadm-config.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab6/labfiles/kubaadm-config.yaml)
 
 **16) Clusterを構成します。ログを保存するためteeを利用します。**
 ```
