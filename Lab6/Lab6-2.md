@@ -171,6 +171,11 @@ Taints:             <none>
 **15) セットアップは完了しました。動作確認しましょう。**
 ```
 cp:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay Hello!"
+
+最初の実行時に以下が表示されたらEnterキーで抜けて再度実行してみてください。
+If you don't see a command prompt, try pressing enter.
+
+
 cp:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay -f elephant Hello!"
 cp:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay -f dragon-and-cow Hello!"
 ```
