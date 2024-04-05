@@ -103,8 +103,7 @@ $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev
 
 **10) 適切なKubernetes aptリポジトリを追加します。このリポジトリは、Kubernetes 1.29用のパッケージのみであることに注意してください。**
 ```
-# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
- https://pkgs.k8s.io/core:/stable:/v1.29/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.29/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 ```
 
