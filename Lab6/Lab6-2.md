@@ -111,7 +111,7 @@ worker:~# vi /etc/hosts
 10.0.0.71       set99-worker  
 ```
 
-**11) マスターノード設定時に表示されたJoinコマンドを実行します**
+**11) コントロールプレーンノード設定時に表示されたJoinコマンドを実行します**
 ```
 worker:~#  kubeadm join k8scp:6443 --token cxup0p.34rm64ihjyphxshp \
         --discovery-token-ca-cert-hash sha256:e34b162092f0d687da6c714885cbcf9d7592d68848a4782edf3a9555b4d44b09
@@ -141,7 +141,7 @@ worker:~# exit
 logout
 ```
 
-**13) マスターノードに戻りクラスターノードが追加されてReadyになっている事を確認します。数分待つかもしれません。**
+**13) コントロールプレーンノードに戻りクラスターノードが追加されてReadyになっている事を確認します。数分待つかもしれません。**
 ```
 cp:~$ kubectl get nodes
 
