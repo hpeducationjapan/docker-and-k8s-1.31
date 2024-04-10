@@ -145,7 +145,7 @@ $ docker rm web1
 web1
 ```
 
-**10) 10.	ubuntuコンテナを削除します。-f オプションで実行中でも削除できます。**
+**10) ubuntuコンテナを削除します。-f オプションで実行中でも削除できます。**
 ```
 $ docker rm -f silly_goldwasser
 
