@@ -19,7 +19,7 @@
 
 - Installの詳細は以下を参照して下さい。  
 https://docs.docker.com/engine/install/  
-- この演習では「setX-master」ノードだけインストールしてください。    
+- この演習では「setX-cp」ノードだけインストールしてください。    
 
 
 <br>
@@ -127,7 +127,7 @@ Hello from Docker!
 ....
 ```
 
-**8) 更にdockerコマンドを確認してみましょう**
+**14) 更にdockerコマンドを確認してみましょう**
 
 ```
 $ docker run --rm chuanwen/cowsay
