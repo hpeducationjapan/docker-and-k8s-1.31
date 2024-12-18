@@ -20,7 +20,7 @@ $ docker run -d --name web1 nginx
 ```
 
 
-**2) docker psで確認します**
+**2) docker psでコンテナを確認します**
 ```
 $ docker ps
 CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS     NAMES
