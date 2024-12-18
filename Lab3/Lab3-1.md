@@ -53,7 +53,7 @@ $ docker image build .
  => => exporting layers
  => => writing image sha256:356f8e62234395f58fe4add028e4dcdab8eaae6fe768b21e2f122e00
 
-※ワーニングが出ますが無視できます（Maintainer命令が今後使えなくなる）
+※ワーニングが出ますが無視できます（Maintainer命令が非推奨になった）
   1 warning found (use docker --debug to expand):
  - MaintainerDeprecated: Maintainer instruction is deprecated in favor of using label (line 2)
 ```
