@@ -55,18 +55,18 @@ worker:~# systemctl restart containerd
 
 **4) aptのパッケージ一覧を更新し、Kubernetesのaptリポジトリを利用するのに必要なパッケージをインストールします。**
 ```
-worker:~# apt-get install -y apt-transport-https ca-certificates curl gpg
+worker:~# apt-get install curl apt-transport-https vim git wget gnupg2 software-properties-common apt-transport-https ca-certificates socat -y
 ```
 
 **5) Kubernetesパッケージリポジトリーの公開署名キーをダウンロードします。**
 ```
-worker:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.29/deb/Release.key | sudo gpg --dearmor \
--o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+worker:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
 ```
 **6) 適切なKubernetes aptリポジトリを追加します**
 ```
- worker:~# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.29/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+ worker:~# echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /
 
 ```
 **7) 記述したリポジトリを更新します**
@@ -85,7 +85,7 @@ Reading package lists... Done
 
 **8) kubeadm, kubelet, kubectl ソフトウェアをインストールします**
 ```
-worker:~# apt-get install -y kubelet kubeadm kubectl
+worker:~# apt-get -y install kubelet=1.31.1-1.1 kubeadm=1.31.1-1.1 kubectl=1.31.1-1.1
 
 Reading package lists... Done
 Building dependency tree
@@ -102,29 +102,21 @@ kubeadm set on hold.
 kubectl set on hold.
 ```
 
-**10) hostsファイルのsetXX-cpにk8scpエイリアスを追加します**
-```
-worker:~# vi /etc/hosts
-
-例：  
-10.0.0.30       set99-cp k8scp  
-10.0.0.71       set99-worker  
-```
-
 **11) コントロールプレーンノード設定時に表示されたJoinコマンドを実行します**
 ```
-worker:~#  kubeadm join k8scp:6443 --token cxup0p.34rm64ihjyphxshp \
-        --discovery-token-ca-cert-hash sha256:e34b162092f0d687da6c714885cbcf9d7592d68848a4782edf3a9555b4d44b09
+worker:~# kubeadm join 160.251.173.228:6443 --token 01kitn.7tph1zpzgzniemah \
+        --discovery-token-ca-cert-hash sha256:cfa4caab073ab7372d4133f310c2879432376e8963a81a1f8a8399a9e986f131
 
 
 [preflight] Running pre-flight checks
-        [WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the Docker cgroup driver. The recommended driver is "systemd". Please follow the guide at https://kubernetes.io/docs/setup/cri/
 [preflight] Reading configuration from the cluster...
 [preflight] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
 [kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
 [kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
 [kubelet-start] Starting the kubelet
-[kubelet-start] Waiting for the kubelet to perform the TLS Bootstrap...
+[kubelet-check] Waiting for a healthy kubelet at http://127.0.0.1:10248/healthz. This can take up to 4m0s
+[kubelet-check] The kubelet is healthy after 500.789627ms
+[kubelet-start] Waiting for the kubelet to perform the TLS Bootstrap
 
 This node has joined the cluster:
 * Certificate signing request was sent to apiserver and a response was received.
@@ -146,8 +138,8 @@ logout
 cp:~$ kubectl get nodes
 
 NAME           STATUS   ROLES                  AGE    VERSION
-set99-cp       Ready    control-plane,cp       35m    v1.29.3
-set99-worker   Ready    <none>                 75s    v1.29.3
+set99-cp       Ready    control-plane,cp       35m    v1.31.1
+set99-worker   Ready    <none>                 75s    v1.31.1
 ```
 
 **14) この後の演習のためTaintを削除します**
@@ -171,6 +163,22 @@ Taints:             <none>
 **15) セットアップは完了しました。動作確認しましょう。**
 ```
 cp:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay Hello!"
+
+ ________
+< Hello! >
+ --------
+    \
+     \
+      \
+                    ##        .
+              ## ## ##       ==
+           ## ## ## ##      ===
+       /""""""""""""""""___/ ===
+  ~~~ {~~ ~~~~ ~~~ ~~~~ ~~ ~ /  ===- ~~~
+       \______ o          __/
+        \    \        __/
+          \____\______/
+
 
 最初の実行時に以下が表示されたらEnterキーで抜けて再度実行してみてください。
 If you don't see a command prompt, try pressing enter.
