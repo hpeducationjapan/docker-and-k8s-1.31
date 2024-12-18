@@ -71,16 +71,16 @@ https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee \
 # docker version
 
 Client: Docker Engine - Community
- Version:           26.0.0
- API version:       1.45
- Go version:        go1.21.8
- Git commit:        2ae903e
- Built:             Wed Mar 20 15:17:51 2024
+ Version:           27.4.0
+ API version:       1.47
+ Go version:        go1.22.10
+ Git commit:        bde2b89
+ Built:             Sat Dec  7 10:38:55 2024
  OS/Arch:           linux/amd64
  Context:           default
 ....
-
-
+```
+```
 # docker run hello-world
 
 latest: Pulling from library/hello-world
@@ -89,6 +89,7 @@ Digest: sha256:2498fce14358aa50ead0cc6c19990fc6ff866ce72aeb5546e1d59caac3d0d60f
 Status: Downloaded newer image for hello-world:latest
 
 Hello from Docker!
+....
 ```
 
 **9) Dockerサービスを確認してみましょう**
