@@ -21,7 +21,7 @@
 ```
 cp:~$ vi rs.yaml
 ```
-[rs.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab8/labfiles/rs.yaml)
+[rs.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab8/labfiles/rs.yaml)
 
 **2) ReplicaSetを作成します**
 ```
@@ -177,7 +177,8 @@ pod "kuard-wwgsp" deleted
 ```
 <br>
 <br>
-[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab8/Lab8-2.md)  
 
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)
+[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab8/Lab8-2.md)  
+
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)
 
