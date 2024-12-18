@@ -14,14 +14,14 @@ $ cd hello
 $ vi hello.c
 ```
 
-[hello.c](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab3/labfiles/hello.c)
+[hello.c](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab3/labfiles/hello.c)
 <br>
 
 **3) Dockerfileを作成します**
 ```
 $ vi Dockerfile
 ```
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab3/labfiles/Dockerfile_4.yaml)
+[Dockerfile](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab3/labfiles/Dockerfile_4.yaml)
 <br>
 
 **4) イメージをビルドします**
@@ -54,6 +54,7 @@ $ docker container run --rm hello:v1
 Hello, world!
 ```
 <br>
-[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab3/Lab3-3.md)
 
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)
+[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab3/Lab3-3.md)
+
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)
