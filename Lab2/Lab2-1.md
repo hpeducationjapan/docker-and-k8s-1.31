@@ -90,7 +90,7 @@ containerd-shim-runc-v2が確認できます。更にそのPIDで検索します
 $ ps -ef | grep 302
 
 root        3028       1  0 06:34 ?        00:00:00 /usr/bin/containerd-shim-runc-v2 -namespace moby -id b415ed7554aaaaca36f84dbe7f5ae69c7474feab817b6a82507967236c4214ed -address /run/containerd/containerd.sock
-root        3049    3028  0 06:34 pts/0    00:00:00 bash
+root        3049    3028  0 06:34 pts/0    00:00:00 /bin/bash
 student     3097    1323  0 06:38 pts/0    00:00:00 grep --color=auto 3028
 
 ```
