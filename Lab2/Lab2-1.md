@@ -46,11 +46,11 @@ Status: Downloaded newer image for ubuntu:latest
 ```
 root@b415ed7554aa:/# cat /etc/os-release
 
-PRETTY_NAME="Ubuntu 22.04.4 LTS"
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
 NAME="Ubuntu"
-VERSION_ID="22.04"
-VERSION="22.04.4 LTS (Jammy Jellyfish)"
-VERSION_CODENAME=jammy
+VERSION_ID="24.04"
+VERSION="24.04.1 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
 ID=ubuntu
 ID_LIKE=debian…
 ...
