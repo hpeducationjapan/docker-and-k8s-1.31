@@ -63,21 +63,7 @@ kernel.kptr_restrict = 1
 < 省略 >
 ```
 
-**6) ソフトウェアのインストールに必要な鍵をインストールします**
-```
-# mkdir -p /etc/apt/keyrings
-
-# curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-
-# echo \
-"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
-https://download.docker.com/linux/ubuntu \
-$(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-
-```
-
-**7) 通常はこのタイミングでcontainerdのInstallが必要ですが、このVMはInstall済みなので設定変更のみを行います**
+**6) 通常はこのタイミングでコンテナランタイム（containerd）のインストールが必要ですが、前の演習でインストール済みなので設定変更のみを行います**
 ```
 # containerd config default | tee /etc/containerd/config.toml
 
@@ -88,22 +74,20 @@ $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev
 ```
 
 
-**8) aptのパッケージ一覧を更新し、Kubernetesのaptリポジトリを利用するのに必要なパッケージをインストールします。**
+**7) aptのパッケージ一覧を更新し、Kubernetesのaptリポジトリを利用するのに必要なパッケージをインストールします。**
 ```
 # apt-get install -y apt-transport-https ca-certificates curl gpg
 ```
 
-**9) Kubernetesパッケージリポジトリーの公開署名キーをダウンロードします。**
+**8) Kubernetesパッケージリポジトリーの公開署名キーをダウンロードします。**
 ```
-# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.29/deb/Release.key | sudo gpg --dearmor \
--o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
-
-
+# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key | sudo gpg --dearmor \ -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+ 
 ```
 
-**10) 適切なKubernetes aptリポジトリを追加します。このリポジトリは、Kubernetes 1.29用のパッケージのみであることに注意してください。**
+**10) 適切なKubernetes aptリポジトリを追加します。このリポジトリは、Kubernetes 1.31用のパッケージのみであることに注意してください。**
 ```
-# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.29/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+# echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 ```
 
@@ -127,7 +111,7 @@ Reading package lists... Done
 
 **12) kubeadm, kubelet, kubectl ソフトウェアをインストールします。**
 ```
-# apt-get install -y kubelet kubeadm kubectl
+# apt-get -y install kubelet=1.31.1-1.1 kubeadm=1.31.1-1.1 kubectl=1.31.1-1.1
 
 Reading package lists... Done
 Building dependency tree
@@ -144,25 +128,11 @@ kubeadm set on hold.
 kubectl set on hold.
 ```
 
-**14) 7hostsファイルのsetXX-cpにk8scpエイリアスを追加します**
+**16) Clusterを構成します。**
 ```
-# vi /etc/hosts
+# kubeadm init --kubernetes-version=1.31.1 --pod-network-cidr=192.168.0.0/16
 
-例：
-10.0.0.30       set99-cp k8scp
-```
-
-**15) kubaadm-config.yamlを作成します。kubernetesVersionはインストールしたkubeadmのバージョンと同じにします。**
-```
-# vi kubeadm-config.yaml
-```
-[kubaadm-config.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab6/labfiles/kubaadm-config.yaml)
-
-**16) Clusterを構成します。ログを保存するためteeを利用します。**
-```
-# kubeadm init --config=kubeadm-config.yaml --upload-certs | tee kubeadm-init.out
-
-[init] Using Kubernetes version: v1.29.1
+[init] Using Kubernetes version: v1.31.1
 [preflight] Running pre-flight checks
 [preflight] Pulling images required for setting up a Kubernetes cluster
 [preflight] This might take a minute or two, depending on the speed of your internet connection
@@ -219,56 +189,70 @@ $ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 $ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-**19) Calicoネットワークプラグインの設定ファイルをダウンロードします**
+**19) Calicoネットワークプラグインをインストールします。**
 ```
-$ wget https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
+$ kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.1/manifests/tigera-operator.yaml
 
 
-Resolving gitlab.com (gitlab.com)... 172.65.251.78, 2606:4700:90:0:f22e:fbec:5bed:a9b9
-Connecting to gitlab.com (gitlab.com)|172.65.251.78|:443... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 235185 (230K) [text/plain]
-Saving to: ‘calico.yaml’
-
-calico.yaml                      [==========================>] 229.67K  1.25MB/s    in 0.2s
-
-2023-02-13 14:45:34 (1.25 MB/s) - ‘calico.yaml’ saved [235185/235185]
-```
-
-**20) calicoをインストールします**
-```
-$ kubectl apply -f calico.yaml
-
-configmap/calico-config created
+namespace/tigera-operator created
 customresourcedefinition.apiextensions.k8s.io/bgpconfigurations.crd.projectcalico.org created
-...
-serviceaccount/calico-kube-controllers created
-Warning: policy/v1beta1 PodDisruptionBudget is deprecated in v1.21+, unavailable in v1.25+; use policy/v1 PodDisruptionBudget
-poddisruptionbudget.policy/calico-kube-controllers created
+customresourcedefinition.apiextensions.k8s.io/bgpfilters.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/bgppeers.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/blockaffinities.crd.projectcalico.org created
+<省略>
+
+```
+```
+$ kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.1/manifests/custom-resources.yaml
+
+
+installation.operator.tigera.io/default created
+apiserver.operator.tigera.io/default created
 ```
 
-**21) Podが1/1で起動している事を確認します。全て起動するまで数分待つかもしれません。**
+**20) calicoがインストールされるまで待ちます。以下のように表示されればOKです。数分待つかもしれません。**
+```
+$ kubectl get pods -n calico-system
+
+
+NAME                                       READY   STATUS    RESTARTS   AGE
+calico-kube-controllers-6844bf45cd-s2jpt   1/1     Running   0          81s
+calico-node-7j8sc                          1/1     Running   0          81s
+calico-typha-57b68cf564-vdzf9              1/1     Running   0          81s
+csi-node-driver-9b8cw                      2/2     Running   0          81s
+
+※ STATUSがRunninになっている
+※ 確認できたら Ctrl/C で抜けてください。
+
+```
+
+**21) Podが1/1で起動している事を確認します。**
 ```
 $ kubectl get pods --all-namespaces
 
-NAMESPACE     NAME                                      READY    STATUS      RESTARTS   AGE
-kube-system   calico-kube-controllers-5d995d45d6-g2qzw  1/1      Running     0          45s
-kube-system   calico-node-8rhbc                         1/1      Running     0          45s
-kube-system   coredns-558bd4d5db-llmt5                  1/1      Running     0          8m44s
-kube-system   coredns-558bd4d5db-p8dck                  1/1      Running     0          8m44s
-kube-system   etcd-set99-cp                         1/1      Running     0          8m58s
-kube-system   kube-apiserver-set99-cp               1/1      Running     0          8m58s
-kube-system   kube-controller-manager-set99-cp      1/1      Running     0          8m58s
-kube-system   kube-proxy-qhcvb                          1/1      Running     0          8m44s
-kube-system   kube-scheduler-set99-cp               1/1      Running     0          8m58s
+NAMESPACE          NAME                                       READY   STATUS    RESTARTS   AGE
+calico-apiserver   calico-apiserver-7f7b87cc54-6t9sd          1/1     Running   0          15m
+calico-apiserver   calico-apiserver-7f7b87cc54-njkht          1/1     Running   0          15m
+calico-system      calico-kube-controllers-6844bf45cd-s2jpt   1/1     Running   0          15m
+calico-system      calico-node-7j8sc                          1/1     Running   0          15m
+calico-system      calico-typha-57b68cf564-vdzf9              1/1     Running   0          15m
+calico-system      csi-node-driver-9b8cw                      2/2     Running   0          15m
+kube-system        coredns-7c65d6cfc9-rld4b                   1/1     Running   0          15m
+kube-system        coredns-7c65d6cfc9-sxpx9                   1/1     Running   0          15m
+kube-system        etcd-set0-cp                               1/1     Running   1          15m
+kube-system        kube-apiserver-set0-cp                     1/1     Running   1          15m
+kube-system        kube-controller-manager-set0-cp            1/1     Running   0          15m
+kube-system        kube-proxy-p62hh                           1/1     Running   0          15m
+kube-system        kube-scheduler-set0-cp                     1/1     Running   1          15m
+tigera-operator    tigera-operator-76c4976dd7-c75lj           1/1     Running   0          15m
 ```
 
 **22) NodeがReadyである事を確認します**
 ```
 $ kubectl get nodes
 
-NAME           STATUS   ROLES                  AGE    VERSION
-set99-cp   Ready    control-plane,cp   10m    v1.29.3
+NAME      STATUS   ROLES           AGE   VERSION
+set0-cp   Ready    control-plane   16m   v1.31.1
 ```
 
 **23) bashの自動補完機能を設定します**
