@@ -275,4 +275,5 @@ root@f2a3d3365b00:/# exit
 以上でこのラボは終了です。　　
 
 <br>
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)
+
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)
