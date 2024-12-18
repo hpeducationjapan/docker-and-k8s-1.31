@@ -46,7 +46,8 @@ worker:~# apt-get update && apt-get install containerd.io -y
 
 worker:~# containerd config default | tee /etc/containerd/config.toml
 
-worker:~# sed -e 's/SystemdCgroup = false/SystemdCgroup = true/g' -i /etc/containerd/config.toml
+worker:~# sed -e 's/SystemdCgroup = false/SystemdCgroup = true/g' \
+-i /etc/containerd/config.toml
 
 worker:~# systemctl restart containerd
 
@@ -55,18 +56,21 @@ worker:~# systemctl restart containerd
 
 **4) aptのパッケージ一覧を更新し、Kubernetesのaptリポジトリを利用するのに必要なパッケージをインストールします。**
 ```
-worker:~# apt-get install curl apt-transport-https vim git wget gnupg2 software-properties-common apt-transport-https ca-certificates socat -y
+worker:~# apt-get install curl apt-transport-https vim git wget gnupg2 \
+software-properties-common apt-transport-https ca-certificates socat -y
 ```
 
 **5) Kubernetesパッケージリポジトリーの公開署名キーをダウンロードします。**
 ```
-worker:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+worker:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key \
+| sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
 ```
 **6) 適切なKubernetes aptリポジトリを追加します**
 ```
- worker:~# echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
-deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /
+ worker:~# echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
+https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /" \
+| sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 ```
 **7) 記述したリポジトリを更新します**
@@ -102,7 +106,7 @@ kubeadm set on hold.
 kubectl set on hold.
 ```
 
-**11) コントロールプレーンノード設定時に表示されたJoinコマンドを実行します**
+**10) コントロールプレーンノード設定時に表示されたJoinコマンドを実行します**
 ```
 worker:~# kubeadm join 160.251.173.228:6443 --token 01kitn.7tph1zpzgzniemah \
         --discovery-token-ca-cert-hash sha256:cfa4caab073ab7372d4133f310c2879432376e8963a81a1f8a8399a9e986f131
@@ -126,14 +130,14 @@ Run 'kubectl get nodes' on the control-plane to see this node join the cluster.
 
 ```
 
-**12) rootユーザーから抜けます**
+**11) rootユーザーから抜けます**
 ```
 worker:~# exit
 
 logout
 ```
 
-**13) コントロールプレーンノードに戻りクラスターノードが追加されてReadyになっている事を確認します。数分待つかもしれません。**
+**12) コントロールプレーンノードに戻りクラスターノードが追加されてReadyになっている事を確認します。数分待つかもしれません。**
 ```
 cp:~$ kubectl get nodes
 
@@ -142,7 +146,7 @@ set99-cp       Ready    control-plane,cp       35m    v1.31.1
 set99-worker   Ready    <none>                 75s    v1.31.1
 ```
 
-**14) この後の演習のためTaintを削除します**
+**13) この後の演習のためTaintを削除します**
 ```
 cp:~$ kubectl describe node | grep -i taint
 
@@ -160,7 +164,7 @@ Taints:             <none>
 Taints:             <none>
 ```
 
-**15) セットアップは完了しました。動作確認しましょう。**
+**14) セットアップは完了しました。動作確認しましょう。**
 ```
 cp:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay Hello!"
 
