@@ -85,13 +85,13 @@ kernel.kptr_restrict = 1
  
 ```
 
-**10) 適切なKubernetes aptリポジトリを追加します。このリポジトリは、Kubernetes 1.31用のパッケージのみであることに注意してください。**
+**9) 適切なKubernetes aptリポジトリを追加します。このリポジトリは、Kubernetes 1.31用のパッケージのみであることに注意してください。**
 ```
 # echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 ```
 
-**11) 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
+**10) 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
 ```
 # apt-get update
 
@@ -109,7 +109,7 @@ Reading package lists... Done
 
 <br>
 
-**12) kubeadm, kubelet, kubectl ソフトウェアをインストールします。**
+**11) kubeadm, kubelet, kubectl ソフトウェアをインストールします。**
 ```
 # apt-get -y install kubelet=1.31.1-1.1 kubeadm=1.31.1-1.1 kubectl=1.31.1-1.1
 
@@ -119,7 +119,7 @@ Reading state information... Done
 ...
 ```
 
-**13) バージョンを固定します**
+**12) バージョンを固定します**
 ```
 # apt-mark hold kubelet kubeadm kubectl
 
@@ -128,7 +128,7 @@ kubeadm set on hold.
 kubectl set on hold.
 ```
 
-**16) Clusterを構成します。**
+**13) Kubernetes Clusterを構成します。**
 ```
 # kubeadm init --kubernetes-version=1.31.1 --pod-network-cidr=192.168.0.0/16
 
@@ -175,21 +175,21 @@ kubeadm join k8scp:6443 --token cxup0p.34rm64ihjyphxshp \
 この後実施するコマンドが表示されています。また、最後に表示されるJoinコマンドをメモしておいてください。ワーカーノードの追加で使用します。
 <br>
 
-**17) rootユーザーから抜けます**
+**14) rootユーザーから抜けます**
 ```
 # exit
 
 logout
 ```
 
-**18) studentアカウントでクラスター管理ができるように設定を行います。これはログに含まれています。**
+**15) studentアカウントでクラスター管理ができるように設定を行います。これはログに含まれています。**
 ```
 $ mkdir -p $HOME/.kube
 $ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 $ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-**19) Calicoネットワークプラグインをインストールします。**
+**16) Calicoネットワークプラグインをインストールします。**
 ```
 $ kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.1/manifests/tigera-operator.yaml
 
@@ -210,7 +210,7 @@ installation.operator.tigera.io/default created
 apiserver.operator.tigera.io/default created
 ```
 
-**20) calicoがインストールされるまで待ちます。以下のように表示されればOKです。数分待つかもしれません。**
+**17) calicoがインストールされるまで待ちます。以下のように表示されればOKです。数分待つかもしれません。**
 ```
 $ kubectl get pods -n calico-system
 
@@ -226,7 +226,7 @@ csi-node-driver-9b8cw                      2/2     Running   0          81s
 
 ```
 
-**21) Podが1/1で起動している事を確認します。**
+**18) Podが1/1で起動している事を確認します。**
 ```
 $ kubectl get pods --all-namespaces
 
@@ -247,7 +247,7 @@ kube-system        kube-scheduler-set0-cp                     1/1     Running   
 tigera-operator    tigera-operator-76c4976dd7-c75lj           1/1     Running   0          15m
 ```
 
-**22) NodeがReadyである事を確認します**
+**19) NodeがReadyである事を確認します**
 ```
 $ kubectl get nodes
 
@@ -255,7 +255,7 @@ NAME      STATUS   ROLES           AGE   VERSION
 set0-cp   Ready    control-plane   16m   v1.31.1
 ```
 
-**23) bashの自動補完機能を設定します**
+**20) bashの自動補完機能を設定します**
 ```
 $ sudo apt-get install bash-completion -y
 
@@ -267,7 +267,7 @@ bash-completion set to manually installed.
 0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.
 ```
 
-**24) ログアウトしてログインし直します。その後以下を実行します。**
+**21) ログアウトしてログインし直します。その後以下を実行します。**
 ```
 $ exit
 
@@ -282,6 +282,7 @@ kubectl des<Tab> n<Tab><Tab>
 
 以上でコントロールプレーンノードのセットアップが完了しました。  
 <br>
+
 [Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab6/Lab6-2.md)  
 
 [Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)  
