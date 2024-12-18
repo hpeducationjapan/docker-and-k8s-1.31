@@ -63,5 +63,6 @@ $ docker rm -f $(docker ps -q)
 これでこのラボは終了です。
 <br>
 <br>
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)
+
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)
 
