@@ -9,7 +9,7 @@ cp:~$ mkdir data
 ```
 cp:~$ vi hostpath.yaml
 ```
-[hostpath.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab9/labfiles/hostpath.yaml)
+[hostpath.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab9/labfiles/hostpath.yaml)
 
 **3) Podを作成します**
 ```
@@ -121,5 +121,6 @@ drwxr-xr-x 5 student student 4096 Nov 11 13:58 ..
 以上でこのラボは終了です。  
 <br>
 <br>
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)  
+
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)  
 
