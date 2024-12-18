@@ -1,3 +1,3 @@
 FROM scratch
-LABEL name "your_name"
+MAINTAINER "your_name"
 COPY file1 /
