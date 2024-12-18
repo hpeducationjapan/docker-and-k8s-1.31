@@ -159,20 +159,10 @@ You should now deploy a pod network to the cluster.
 Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
   https://kubernetes.io/docs/concepts/cluster-administration/addons/
 
-You can now join any number of the control-plane node running the following command on each as root:
-
-  kubeadm join k8scp:6443 --token cxup0p.34rm64ihjyphxshp \
-        --discovery-token-ca-cert-hash sha256:e34b162092f0d687da6c714885cbcf9d7592d68848a4782edf3a9555b4d44b09 \
-        --control-plane --certificate-key 79e68b2a4cdbeb639cf1d9a2af8f076cf4d1263c246b7dc37e3dc49b116298cd
-
-Please note that the certificate-key gives access to cluster sensitive data, keep it secret!
-As a safeguard, uploaded-certs will be deleted in two hours; If necessary, you can use
-"kubeadm init phase upload-certs --upload-certs" to reload certs afterward.
-
 Then you can join any number of worker nodes by running the following on each as root:
 
-kubeadm join k8scp:6443 --token cxup0p.34rm64ihjyphxshp \
-        --discovery-token-ca-cert-hash sha256:e34b162092f0d687da6c714885cbcf9d7592d68848a4782edf3a9555b4d44b09
+kubeadm join 160.251.173.228:6443 --token 01kitn.7tph1zpzgzniemah \
+        --discovery-token-ca-cert-hash sha256:cfa4caab073ab7372d4133f310c2879432376e8963a81a1f8a8399a9e986f131
 
 ```
 この後実施するコマンドが表示されています。また、最後に表示されるJoinコマンドをメモしておいてください。ワーカーノードの追加で使用します。
@@ -229,7 +219,7 @@ csi-node-driver-9b8cw                      2/2     Running   0          81s
 
 ```
 
-**18) Podが1/1で起動している事を確認します。**
+**18) Podが1/1または2/2で起動している事を確認します。**
 ```
 $ kubectl get pods --all-namespaces
 
