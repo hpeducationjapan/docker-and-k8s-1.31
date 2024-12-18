@@ -76,7 +76,7 @@ kernel.kptr_restrict = 1
 
 **7) aptのパッケージ一覧を更新し、Kubernetesのaptリポジトリを利用するのに必要なパッケージをインストールします。**
 ```
-# apt-get install -y apt-transport-https ca-certificates curl gpg
+# apt-get install curl apt-transport-https vim git wget gnupg2 software-properties-common apt-transport-https ca-certificates socat -y
 ```
 
 **8) Kubernetesパッケージリポジトリーの公開署名キーをダウンロードします。**
