@@ -81,7 +81,8 @@ kernel.kptr_restrict = 1
 
 **8) Kubernetesパッケージリポジトリーの公開署名キーをダウンロードします。**
 ```
-# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key | sudo gpg --dearmor \ -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key | sudo gpg --dearmor \
+-o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
  
 ```
 
