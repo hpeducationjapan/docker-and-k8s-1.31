@@ -154,7 +154,8 @@ silly_goldwasser
 ```
 <br>
 <br>
-[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab2/Lab2-2.md)
 
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)  
+[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab2/Lab2-2.md)
+
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)  
 
