@@ -121,7 +121,7 @@ Fetched 60.3 kB in 1s (41.7 kB/s)
 Reading package lists... Done
 
 ```
-[apt-get updateでエラーが出た場合](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab6/labfiles/apt-get-lock-error.md?ref_type=heads)
+[apt-get updateでエラーが出た場合](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab6/labfiles/apt-get-lock-error.md?ref_type=heads)
 
 <br>
 
@@ -156,7 +156,7 @@ kubectl set on hold.
 ```
 # vi kubeadm-config.yaml
 ```
-[kubaadm-config.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab6/labfiles/kubaadm-config.yaml)
+[kubaadm-config.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab6/labfiles/kubaadm-config.yaml)
 
 **16) Clusterを構成します。ログを保存するためteeを利用します。**
 ```
@@ -298,8 +298,8 @@ kubectl des<Tab> n<Tab><Tab>
 
 以上でコントロールプレーンノードのセットアップが完了しました。  
 <br>
-[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29/-/blob/master/Lab6/Lab6-2.md)  
+[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab6/Lab6-2.md)  
 
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.29)  
+[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)  
 
 
