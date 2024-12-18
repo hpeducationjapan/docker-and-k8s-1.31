@@ -88,7 +88,9 @@ kernel.kptr_restrict = 1
 
 **9) 適切なKubernetes aptリポジトリを追加します。このリポジトリは、Kubernetes 1.31用のパッケージのみであることに注意してください。**
 ```
-# echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+# echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
+https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /" \
+| sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 ```
 
