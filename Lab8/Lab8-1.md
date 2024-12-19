@@ -75,7 +75,7 @@ Events:
   Normal  SuccessfulCreate  16s   replicaset-controller  Created pod: kuard-msvmv
 ```
 
-**5) replicas=4に設定して手動でスケールアップしてみます**
+**5) replicas=4に設定して手動でスケールアウトしてみます**
 ```
 cp:~$ kubectl scale rs kuard --replicas=4
 
