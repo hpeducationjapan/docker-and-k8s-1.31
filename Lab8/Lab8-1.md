@@ -5,9 +5,9 @@
 **目的:**
 
 このラボを完了すると、次のことができるようになります。  
-•	ReplicaSetとPodの関係を理解する
-•	DeploymentとReplicaSetの関係を理解する
-•	DaemonSetの動作を理解する
+•	ReplicaSetとPodの関係を理解する  
+•	DeploymentとReplicaSetの関係を理解する  
+•	DaemonSetの動作を理解する  
 
 
   
