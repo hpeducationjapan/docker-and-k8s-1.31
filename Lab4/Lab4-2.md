@@ -112,6 +112,7 @@ ff02::2 ip6-allrouters
 ff02::3 ip6-allhosts
 
 10.0.0.20       set0-cp
+・・・
 ```
 
 **13) コンテナでファイルを作成します。その後exitします。**
