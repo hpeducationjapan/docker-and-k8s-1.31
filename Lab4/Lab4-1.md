@@ -90,16 +90,19 @@ DRIVER        VOLUME NAME
 local         8eff73a9a488e595234a50c6a5dd21950b29bee2f46496dbc0a4ce04da250124
 local         datavol1
 
+
 $ docker volume inspect 8eff73a9a488e595234a50c6a5dd21950b29bee2f46496dbc0a4ce04da250124
 
 [
     {
-        "CreatedAt": "2021-10-22T07:17:55Z",
+        "CreatedAt": "2025-01-06T14:01:48+09:00",
         "Driver": "local",
-        "Labels": {},
-        "Mountpoint": "/var/lib/docker/volumes/8eff73a9a488e595234a50c6a5dd21950b29bee2f46496dbc0a4ce04da250124/_data",
-        "Name": "8eff73a9a488e595234a50c6a5dd21950b29bee2f46496dbc0a4ce04da250124",
-        "Options": {},
+        "Labels": {                              
+            "com.docker.volume.anonymous": ""
+        },
+        "Mountpoint": "/var/lib/docker/volumes/5f6f01b2e6ec00ce031c05d632ee545c67de3a734bf8ceee51f7634a111eacaa/_data",
+        "Name": "5f6f01b2e6ec00ce031c05d632ee545c67de3a734bf8ceee51f7634a111eacaa",
+        "Options": null,
         "Scope": "local"
     }
 ]
