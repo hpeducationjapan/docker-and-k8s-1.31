@@ -49,7 +49,7 @@ root@f4179cf64f94:/# exit
 $ docker cp web1:/etc/nginx/nginx.conf .
 
 $ ls
-centos_7.tgz  nginx.conf  test
+nginx.conf
 
 ```
 
