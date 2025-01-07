@@ -28,6 +28,7 @@ Configuration file '/etc/cloud/cloud.cfg'
 *** cloud.cfg (Y/I/N/O/D/Z) [default=N] ?  <==default
 
 
+以下が手順になります。
 
 worker:~# apt install curl apt-transport-https vim git wget gnupg2 \
 software-properties-common ca-certificates uidmap -y
