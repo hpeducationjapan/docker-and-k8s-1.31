@@ -13,6 +13,22 @@ worker:~# apt-get update && apt-get upgrade -y
 
 **3) コントロールプレーンノードと同様の手順で必要なソフトウェア及びcontainerdをインストールします。**
 ```
+※clud.cfgに関する質問が表示されたらDefaultを選択（そのままenter）を選択してください。
+以下のような表示です。
+
+Configuration file '/etc/cloud/cloud.cfg'
+ ==> Modified (by you or by a script) since installation.
+ ==> Package distributor has shipped an updated version.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** cloud.cfg (Y/I/N/O/D/Z) [default=N] ?  <==default
+
+
+
 worker:~# apt install curl apt-transport-https vim git wget gnupg2 \
 software-properties-common ca-certificates uidmap -y
 
