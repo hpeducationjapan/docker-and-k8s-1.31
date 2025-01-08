@@ -147,7 +147,7 @@ $ docker image save busybox | gzip -c > busybox-save.tgz
 
 **13) 作成されたtarファイルを確認してみます**
 ```
-$ tar tvtf busybox-save.tgz
+$ tar tvf busybox-save.tgz
 
 -rw-r--r-- 0/0  1456 2021-09-14 01:20 16ea53ea7c652456803632d67517b78a4f9075a10bfdc4fc6b7b4cbf2bc98497.json
 drwxr-xr-x 0/0  0 2021-09-14 01:20 4775639832413f9c8c12a59a371ed1c5ae79cb5d743bb81266209c0620c4bf5b/
