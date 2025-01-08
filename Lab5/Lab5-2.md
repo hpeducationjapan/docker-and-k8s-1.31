@@ -27,28 +27,28 @@ Status: Downloaded newer image for httpd:latest
 ```
 $ docker port web
 
-80/tcp -> 0.0.0.0:49153
-80/tcp -> :::49153
+80/tcp -> 0.0.0.0:32768
+80/tcp -> [::]:32768
 ```
 
 **4) docker psコマンドも見てみます**
 ```
 $ docker ps
 
-CONTAINER ID   IMAGE     COMMAND              CREATED         STATUS         PORTS                                     NAMES
-6078e70d6116   httpd     "httpd-foreground"   7 seconds ago   Up 6 seconds   0.0.0.0:49153->80/tcp, :::49153->80/tcp   web
+CONTAINER ID   IMAGE     COMMAND              CREATED          STATUS          PORTS                                       NAMES
+4fd7cd6f9ef6   httpd     "httpd-foreground"   19 seconds ago   Up 18 seconds   0.0.0.0:32768->80/tcp, [::]:32768->80/tcp   web
 ```
 
 **5) 開放されたポート番号に接続してみます**
 ```
-$ curl http://127.0.0.1:49153
+$ curl http://127.0.0.1:32768
 
 <html><body><h1>It works!</h1></body></html>
 ```
 
 **6) 外部IPを使ってブラウザからも見てみましょう**
 ```
-http://< VMの外部IPアドレス>:49153  
+http://< VMの外部IPアドレス>:32768  
 ```
 ![Lab5-1](/uploads/58a37890fcbda05690d730582a65ff54/Lab5-1.jpg)
 <br>
