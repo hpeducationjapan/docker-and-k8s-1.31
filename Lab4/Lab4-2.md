@@ -133,7 +133,7 @@ hosts  sample.txt
 
 $ cat code/sample.txt
 
-Sample
+sample
 ```
 
 <br>
