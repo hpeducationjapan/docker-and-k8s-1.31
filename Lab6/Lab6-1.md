@@ -133,7 +133,7 @@ kubectl set on hold.
 
 **13) Kubernetes Clusterを構成します。**
 ```
-# kubeadm init --kubernetes-version=1.31.1 --pod-network-cidr=192.168.0.0/16
+# kubeadm init --kubernetes-version=1.31.1 --pod-network-cidr=192.168.0.0/16 | tee /root/kubeadm-init.out
 
 [init] Using Kubernetes version: v1.31.1
 [preflight] Running pre-flight checks
@@ -259,16 +259,21 @@ bash-completion is already the newest version (1:2.10-1ubuntu1).
 bash-completion set to manually installed.
 0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.
 ```
+```
+$ echo "source <(kubectl completion bash)" >> $HOME/.bashrc
+```
 
 **21) ログアウトしてログインし直します。その後以下を実行します。**
 ```
 $ exit
 
-$ source <(kubectl completion bash)
-$ echo "source <(kubectl completion bash)" >> $HOME/.bashrc
+再度ログイン
 
 自動補完の確認をしましょう
-kubectl des<Tab> n<Tab><Tab>
+
+$ kubectl g<Tab> n<Tab><Tab>
+
+$ kubectl get nodes　に補完されます。
 ```
 <br>
 <br>
