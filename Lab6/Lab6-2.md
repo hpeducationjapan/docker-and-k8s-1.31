@@ -9,10 +9,7 @@ worker:~$ sudo -i
 **2) OSをアップデートします**
 ```
 worker:~# apt-get update && apt-get upgrade -y
-```
 
-**3) コントロールプレーンノードと同様の手順で必要なソフトウェア及びcontainerdをインストールします。**
-```
 ※clud.cfgに関する質問が表示されたらDefaultを選択（そのままenter）を選択してください。
 以下のような表示です。
 
@@ -27,9 +24,10 @@ Configuration file '/etc/cloud/cloud.cfg'
  The default action is to keep your current version.
 *** cloud.cfg (Y/I/N/O/D/Z) [default=N] ?  <==default
 
+```
 
-以下がこの項番の手順になります。
-
+**3) コントロールプレーンノードと同様の手順で必要なソフトウェア及びcontainerdをインストールします。**
+```
 worker:~# apt install curl apt-transport-https vim git wget gnupg2 \
 software-properties-common ca-certificates uidmap -y
 
