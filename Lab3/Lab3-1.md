@@ -84,12 +84,18 @@ $ docker image build --progress=plain .
 #5 DONE 0.0s
 ```
 
-**7) 作成されたイメージを確認します。名前とTAGが\<none\>になっています。これがダングリングイメージです。**
+**7) 作成されたイメージを確認します。docker image lsだけだと表示されません。名前とTAGを指定しなかったためです。-a オプションを付けると<untagged>として表示されます。**
 ```
 $ docker image ls
 
-REPOSITORY   TAG       IMAGE ID       CREATED          SIZE
-<none>       <none>    44a30131cf90   29 seconds ago   6B
+IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
+
+
+$ docker image ls -a
+
+IMAGE        ID             DISK USAGE   CONTENT SIZE   EXTRA
+<untagged>   f2dab51c3600         11kB         2.84kB
+
 ```
 
 **8) 再度イメージをビルドします。今回はTAGを指定します。各Stepでキャッシュが使われたか確認してください。処理時間が早くなった事も確認できます。出力確認のため　--progressオプションを使いましょう。**
