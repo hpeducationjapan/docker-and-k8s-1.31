@@ -84,7 +84,7 @@ $ docker image build --progress=plain .
 #5 DONE 0.0s
 ```
 
-**7) 作成されたイメージを確認します。docker image lsだけだと表示されません。ビルド時に名前とTAGを指定しなかったためです。-a オプションを付けると<untagged>として表示されます。**
+**7) 作成されたイメージを確認します。docker image lsだけだと表示されません。ビルド時に名前とTAGを指定しなかったためです。-a オプションを付けると\<untagged\>として表示されます。**
 ```
 $ docker image ls
 
