@@ -89,12 +89,14 @@ fedora            latest     0e58495b280f   2 weeks ago   178MB
 ```
 Docker Hubにアカウントを作成しておく必要があります。
 
-$ docker login
+$ docker login -u <ユーザー名>
 
-Authenticating with existing credentials...
-WARNING! Your password will be stored unencrypted in /home/student/.docker/config.json.
+Password:
+
+WARNING! Your credentials are stored unencrypted in '/home/student/.docker/config.json'.
 Configure a credential helper to remove this warning. See
-https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+https://docs.docker.com/go/credential-store/
+
 Login Succeeded
 
 ```
@@ -114,9 +116,11 @@ REPOSITORY               TAG        IMAGE ID       CREATED       SIZE
 $ docker image push <ユーザー名>/fedora-new
 
 Using default tag: latest
-The push refers to repository [docker.io/<ユーザー名>/fedora-new]
-b6d0e02fe431: Mounted from library/fedora
-latest: digest: sha256:b1f95b4bf817417973513dff2fc70974f5f7792eb56506c8b992e49a98fe5c6d size: 529
+The push refers to repository [docker.io/aeba2024/fedora-new]
+8e1cce5a4d4b: Mounted from library/fedora
+latest: digest: sha256:53d138f25f6738257c78553d51369b662efc0e0eb1cd1556a2fe0ad5a115be88 size: 1026
+...
+
 ```
 
 **10) 参考：searchで確認してみます。ブラウザ経由でも確認してみましょう。**
