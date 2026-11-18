@@ -81,8 +81,10 @@ docker.io/library/fedora:latest
 ```
 $ docker images
 
-REPOSITORY        TAG        IMAGE ID       CREATED       SIZE
-fedora            latest     0e58495b280f   2 weeks ago   178MB
+IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+fedora:latest                a7d72ba2745b        287MB         75.3MB
+...
+
 ```
 
 **7) 参考：イメージをアップロードします。**
