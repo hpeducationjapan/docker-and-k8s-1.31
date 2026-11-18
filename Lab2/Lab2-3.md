@@ -4,9 +4,9 @@
 ```
 $ docker images
 
-REPOSITORY        TAG        IMAGE ID       CREATED       SIZE
-ubuntu            latest     ba6acccedd29   5 days ago    72.8MB
-nginx             latest     87a94228f133   9 days ago    133MB
+IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+nginx:latest                 165ddde8751e        243MB         66.8MB    U
+ubuntu:latest                d66b366dac61        163MB         45.9MB    U
 ```
 
 **2) イメージの削除。エラーがでる場合、コンテナで使用中なのでコンテナを削除しましょう。又は -f オプションで強制的に削除も可能です。**
