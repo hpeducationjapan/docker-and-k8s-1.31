@@ -184,8 +184,9 @@ Loaded image: busybox:latest
 ```
 $ docker images
 
-REPOSITORY        TAG       IMAGE ID       CREATED       SIZE
-busybox           latest    16ea53ea7c65   5 weeks ago   1.24MB
+IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+busybox:latest               a46257e06c82       6.81MB         2.23MB
+
 ```
 
 **17) イメージの変更とコミット  
