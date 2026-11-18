@@ -125,7 +125,7 @@ $ docker image build --progress=plain -t image:v1 .
 #5 DONE 0.0s
 ```
 
-**9) イメージを確認します。キャッシュされたレイヤーを使用してTAGが設定されました。表示されるようになりました。**
+**9) イメージを確認します。キャッシュされたレイヤーを使用してTAGが設定されました。docker image ls で表示されるようになりました。**
 ```
 $ docker image ls
 
