@@ -43,8 +43,8 @@ $ docker image build -t hello:v1 .
 ```
 $ docker image ls hello:v1
 
-REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
-hello        v1        1708bb6e541a   2 minutes ago   187MB
+IMAGE      ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello:v1   f5977da56398        263MB         69.7MB
 ```
 
 **6) コンテナの動作を確認します**
