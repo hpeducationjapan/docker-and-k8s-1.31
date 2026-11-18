@@ -255,9 +255,9 @@ sha256:d0e87e6565666db6314380ce0bf72065c9cd51580897716e512bebd5d6e960ce
 ```
 $ docker images
 
-REPOSITORY        TAG       IMAGE ID        CREATED          SIZE
-ubuntu            curl      d0e87e656566    8 seconds ago    120MB
-ubuntu            latest    ba6acccedd29    5 days ago       72.8MB
+IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+ubuntu:curl                  6e1795a09f80        264MB         81.2MB
+ubuntu:latest                d66b366dac61        163MB         45.9MB    U
 ```
 
 **25) 新しいImageでコンテナを作成してみます。curlが使える事を確認します。**
