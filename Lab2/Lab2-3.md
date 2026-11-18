@@ -109,8 +109,8 @@ $ docker image tag fedora <ユーザー名>/fedora-new
 
 $ docker images
 
-REPOSITORY               TAG        IMAGE ID       CREATED       SIZE
-<ユーザー名>/fedora-new   latest     0e58495b280f   2 weeks ago  178MB
+IMAGE                          ID              DISK USAGE   CONTENT SIZE   EXTRA
+<ユーザー名>/fedora-new:latest   a7d72ba2745b        287MB          75.3MB
 ```
 
 **9) 参考：Docker Hubにpushします**
