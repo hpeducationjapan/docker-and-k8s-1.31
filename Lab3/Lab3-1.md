@@ -125,12 +125,12 @@ $ docker image build --progress=plain -t image:v1 .
 #5 DONE 0.0s
 ```
 
-**9) イメージを確認します。キャッシュされたレイヤーを使用してTAGが設定されました。**
+**9) イメージを確認します。キャッシュされたレイヤーを使用してTAGが設定されました。表示されるようになりました。**
 ```
 $ docker image ls
 
-REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
-image        v1        44a30131cf90   2 minutes ago   6B
+IMAGE      ID             DISK USAGE   CONTENT SIZE   EXTRA
+image:v1   ef4d404fb1ac       11.2kB         2.98kB
 ```
 
 **10) Dockerfileを変更します。COPY file2 /　を追加します。**
