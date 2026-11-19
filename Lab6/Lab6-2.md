@@ -182,30 +182,10 @@ Taints:             <none>
 
 **14) セットアップは完了しました。動作確認しましょう。**
 ```
-cp:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay Hello!"
+cp:~$ kubectl run test-pod --image=busybox --restart=Never --rm -it -- echo "Hello!"
 
- ________
-< Hello! >
- --------
-    \
-     \
-      \
-                    ##        .
-              ## ## ##       ==
-           ## ## ## ##      ===
-       /""""""""""""""""___/ ===
-  ~~~ {~~ ~~~~ ~~~ ~~~~ ~~ ~ /  ===- ~~~
-       \______ o          __/
-        \    \        __/
-          \____\______/
-
-
-最初の実行時に以下が表示されたらEnterキーで抜けて再度実行してみてください。
-If you don't see a command prompt, try pressing enter.
-
-
-cp:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay -f elephant Hello!"
-cp:~$ kubectl run whaleme --image=docker/whalesay --restart=Never --rm -it  -- sh -c "cowsay -f dragon-and-cow Hello!"
+Hello!
+pod "test-pod" deleted
 ```
 <br>
 <br>
