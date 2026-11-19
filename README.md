@@ -111,12 +111,4 @@ https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/
 <br>  
 
 ---
-## Lab11-Task1 Sock Shop Demo
-
-https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab11/Lab11-1.md?ref_type=heads
-
-
-
-
----
 
