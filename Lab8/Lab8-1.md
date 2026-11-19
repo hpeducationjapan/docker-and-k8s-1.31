@@ -107,7 +107,7 @@ kuard-ssn2d   1/1     Running   0          6m15s
 kuard-wwgsp   1/1     Running   0          6m16s
 ```
 
-**8) PodをReplicaSetから分離してみます。1つのPodのLabelを変更しましょう。**
+**8) PodをReplicaSetから分離してみます。1つのPodのLabelを変更しましょう。指定するReplicaSet名は変更して下さい。**
 ```
 cp:~$ kubectl edit pod kuard-wwgsp
 
