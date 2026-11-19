@@ -10,6 +10,7 @@ worker:~$ sudo -i
 ```
 worker:~# apt-get update && apt-get upgrade -y
 
+※キーボード選択画面が表示された場合、矢印キー、Tabキーを使って選択してください。
 ※clud.cfgに関する質問が表示されたらDefaultを選択（そのままenter）を選択してください。
 以下のような表示です。
 
