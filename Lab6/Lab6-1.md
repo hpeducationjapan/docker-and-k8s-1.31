@@ -205,7 +205,7 @@ apiserver.operator.tigera.io/default created
 
 **17) calicoがインストールされるまで待ちます。以下のように表示されればOKです。数分待つかもしれません。**
 ```
-$ kubectl get pods -n calico-system
+$ watch kubectl get pods -n calico-system
 
 
 NAME                                       READY   STATUS    RESTARTS   AGE
