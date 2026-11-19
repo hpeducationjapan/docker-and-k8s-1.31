@@ -123,6 +123,9 @@ metadata:
   labels:
     app: kuard　　←kuard-otherに変更
     version: "2"
+
+
+:wq でエディタを抜けます。
 ```
 
 **9) Podの状態を確認します**
