@@ -33,7 +33,7 @@ cp:~$ kubectl get pods -o wide
 
 NAME           READY   STATUS    RESTARTS   AGE   IP                NODE           NOMINATED  NODE  READINESS GATES
 kuard-dw249    1/1     Running   0          22s   192.168.215.165   set99-worker   <none>           <none>
-kuard-vpwk2    1/1     Running   0          22s   192.168.108.7     set99-master   <none>           <none>
+kuard-vpwk2    1/1     Running   0          22s   192.168.108.7     set99-cp       <none>           <none>
 ```
 
 <br>
