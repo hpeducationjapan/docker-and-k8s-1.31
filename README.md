@@ -20,7 +20,7 @@ sudo -i でrootユーザーになりかわるときにも、
 「password」を入力します。  
 
 
-<TeraTermの場合>  
+＜TeraTermの場合＞  
 
 TeraTermを実行  
   ホスト:各受講者ごとのグローバルIPアドレスを指定  
@@ -36,7 +36,7 @@ TeraTermを実行
 　[OK]  
 
 
-<PuTTYの場合>  
+＜PuTTYの場合＞  
 
 PuTTYを実行  
  左側Category:  
