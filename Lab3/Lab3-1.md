@@ -223,4 +223,4 @@ b6f12af4c7b2   5 hours ago   COPY file* / # buildkit   12B       buildkit.docker
 
 [Next](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab3/Lab3-2.md)
 
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)
+[Top](https://github.com/hpeducationjapan/docker-and-k8s-1.31)

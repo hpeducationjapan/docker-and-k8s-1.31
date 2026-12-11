@@ -238,5 +238,5 @@ Pod Template:
 
 [Next](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab8/Lab8-3.md)  
 
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)  
+[Top](https://github.com/hpeducationjapan/docker-and-k8s-1.31)  
 

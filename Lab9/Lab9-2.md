@@ -122,5 +122,5 @@ drwxr-xr-x 5 student student 4096 Nov 11 13:58 ..
 <br>
 <br>
 
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)  
+[Top](https://github.com/hpeducationjapan/docker-and-k8s-1.31)  
 

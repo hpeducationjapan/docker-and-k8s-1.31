@@ -42,4 +42,4 @@ kuard-vpwk2    1/1     Running   0          22s   192.168.108.7     set99-cp    
 <br>
 <br>
 
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)
+[Top](https://github.com/hpeducationjapan/docker-and-k8s-1.31)

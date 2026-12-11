@@ -220,4 +220,4 @@ pod "nginx-cli" deleted
 <br>
 
 
-[Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)
+[Top](https://github.com/hpeducationjapan/docker-and-k8s-1.31)
