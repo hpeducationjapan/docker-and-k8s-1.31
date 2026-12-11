@@ -4,7 +4,7 @@
 ```
 cp:~$ vi ds.yaml
 ```
-[ds.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab8/labfiles/ds.yaml)
+[ds.yaml](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab8/labfiles/ds.yaml)
 
 **2) DaemonSetを作成します**
 ```

@@ -34,7 +34,7 @@ $ echo data2 > file2
 ```
 $ vi Dockerfile
 ```
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab3/labfiles/Dockerfile_1.yaml)
+[Dockerfile](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab3/labfiles/Dockerfile_1.yaml)
 
 **5) イメージをビルドします**
 ```
@@ -135,7 +135,7 @@ image:v1   ef4d404fb1ac       11.2kB         2.98kB
 
 **10) Dockerfileを変更します。COPY file2 /　を追加します。**
 
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab3/labfiles/Dockerfile_2.yaml)
+[Dockerfile](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab3/labfiles/Dockerfile_2.yaml)
 <br>
 
 **11) イメージをビルドします。別のTAG名を指定します。キャッシュが使われているか確認します。出力確認のため　--progressオプションを使いましょう。**
@@ -180,7 +180,7 @@ ef391396c106   5 hours ago   COPY file2 / # buildkit   6B        buildkit.docker
 
 **13) COPY命令を1つにするようにDockerfileを変更します**
 
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab3/labfiles/Dockerfile_3.yaml)
+[Dockerfile](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab3/labfiles/Dockerfile_3.yaml)
 <br>
 
 **14) イメージをビルドします。ステップが少なくなっている事を確認します。キャッシュについても確認します。出力確認のため　--progressオプションを使いましょう。**
@@ -221,6 +221,6 @@ b6f12af4c7b2   5 hours ago   COPY file* / # buildkit   12B       buildkit.docker
 <br>
 <br>
 
-[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab3/Lab3-2.md)
+[Next](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab3/Lab3-2.md)
 
 [Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)

@@ -13,7 +13,7 @@ $ cd httpd
 ```
 $ vi Dockerfile
 ```
-[Dockerfile](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab3/labfiles/Dockerfile_5.yaml)
+[Dockerfile](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab3/labfiles/Dockerfile_5.yaml)
 <br>
 
 **3) イメージをビルドします**

@@ -237,7 +237,7 @@ net1
 <br>
 <br>
 
-[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab5/Lab5-2.md)
+[Next](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab5/Lab5-2.md)
 
 [Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)
 

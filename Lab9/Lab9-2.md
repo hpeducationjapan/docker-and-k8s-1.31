@@ -9,7 +9,7 @@ cp:~$ mkdir data
 ```
 cp:~$ vi hostpath.yaml
 ```
-[hostpath.yaml](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab9/labfiles/hostpath.yaml)
+[hostpath.yaml](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab9/labfiles/hostpath.yaml)
 
 **3) Podを作成します**
 ```

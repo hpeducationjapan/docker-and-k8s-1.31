@@ -108,7 +108,7 @@ Fetched 60.3 kB in 1s (41.7 kB/s)
 Reading package lists... Done
 
 ```
-[apt-get updateでエラーが出た場合](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab6/labfiles/apt-get-lock-error.md?ref_type=heads)
+[apt-get updateでエラーが出た場合](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab6/labfiles/apt-get-lock-error.md?ref_type=heads)
 
 <br>
 
@@ -281,7 +281,7 @@ $ kubectl get nodes　に補完されます。
 以上でコントロールプレーンノードのセットアップが完了しました。  
 <br>
 
-[Next](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31/-/blob/master/Lab6/Lab6-2.md)  
+[Next](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab6/Lab6-2.md)  
 
 [Top](https://gitlab.com/hpe-education-japan/docker-and-kubernetes-1.31)  
 
