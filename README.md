@@ -161,4 +161,6 @@ https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab10/Lab10-
 <br>  
 
 ---
+## Lab11-1 Task1 Example Voting Appをデプロイする
 
+https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab11/Lab11-1.md
