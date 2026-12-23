@@ -62,7 +62,7 @@ https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab5/Lab5-2.
 <br>  
 
 ---
-## Lab6-Task1 Kubernetes Cluster Master Node Setup
+## Lab6-Task1 Kubernetes Cluster Controlplane Node Setup
 
 https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab6/Lab6-1.md?ref_type=heads
 
