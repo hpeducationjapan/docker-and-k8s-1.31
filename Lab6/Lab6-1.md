@@ -283,6 +283,6 @@ $ kubectl get nodes　に補完されます。
 
 [Next](https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/Lab6/Lab6-2.md)  
 
-[Top](https://github.com/hpeducationjapan/docker-and-k8s-1.31)  
+https://github.com/hpeducationjapan/docker-and-k8s-1.31/blob/master/top/top.md  
 
 
